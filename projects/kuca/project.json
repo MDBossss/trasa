@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-11-26T18:36:06.132Z",
+ "savedAt": "2026-11-29T09:05:50.190Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -8905,23 +8905,6 @@
     "id": "rrei5rmp"
    },
    {
-    "roomId": "j02a68g1",
-    "wall": 1,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "element",
-     "id": "uagf2fvr"
-    },
-    "to": {
-     "kind": "element",
-     "id": "bu93v75g"
-    },
-    "via": [],
-    "note": "",
-    "id": "ng4wso13",
-    "circuit": "ltybv1m6"
-   },
-   {
     "roomId": "z6exkgda",
     "wall": 2,
     "type": "NYM-J 3x1.5",
@@ -8955,23 +8938,6 @@
     "via": [],
     "note": "",
     "id": "tu5ymkof",
-    "circuit": "ltybv1m6"
-   },
-   {
-    "roomId": "j02a68g1",
-    "wall": 1,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "element",
-     "id": "rbnyjj0n"
-    },
-    "to": {
-     "kind": "element",
-     "id": "uagf2fvr"
-    },
-    "via": [],
-    "note": "",
-    "id": "e88bg117",
     "circuit": "ltybv1m6"
    },
    {
@@ -12834,7 +12800,7 @@
    {
     "roomId": "j02a68g1",
     "wall": 1,
-    "type": "NYM-J 3x1.5",
+    "type": "NYM-J 5x1.5",
     "from": {
      "kind": "element",
      "id": "uagf2fvr"
@@ -13788,6 +13754,36 @@
     "via": [],
     "note": "",
     "id": "37bmy10z"
+   },
+   {
+    "roomId": "j02a68g1",
+    "wall": 1,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "bu93v75g"
+    },
+    "to": {
+     "kind": "element",
+     "id": "rbnyjj0n"
+    },
+    "via": [
+     {
+      "xM": 0.66,
+      "zM": 1.21
+     },
+     {
+      "xM": 0.84,
+      "zM": 1.42
+     },
+     {
+      "xM": 0.84,
+      "zM": 1.84
+     }
+    ],
+    "note": "",
+    "id": "syw9ta7k",
+    "circuit": "ltybv1m6"
    }
   ],
   "categories": [
@@ -13909,8 +13905,8 @@
  "ui": {
   "view": {
    "kind": "room",
-   "roomId": "ccucgr9f",
-   "wall": 3
+   "roomId": "j02a68g1",
+   "wall": 1
   }
  }
 }
