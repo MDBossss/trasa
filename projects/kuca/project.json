@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-11-29T09:05:50.190Z",
+ "savedAt": "2026-11-29T09:08:30.141Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -12800,7 +12800,7 @@
    {
     "roomId": "j02a68g1",
     "wall": 1,
-    "type": "NYM-J 5x1.5",
+    "type": "NYM-J 3x1.5",
     "from": {
      "kind": "element",
      "id": "uagf2fvr"
