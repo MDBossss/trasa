@@ -44,9 +44,10 @@ export function junctionAnchors(j: Junction): { stubs: Map<string, { x: number; 
   return { stubs, cx: OX + (lay.W / 2) * S, cy: OY + (lay.H / 2) * S }
 }
 
-export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, className, labels = true }: {
+export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, className, labels = true, touchPin = false }: {
   j: Junction; plan: PlanWire[]; mode: 'all' | 'steps'; step: number; hover: string | null
   onHover: (k: string | null) => void; onPick: (i: number) => void; className?: string; labels?: boolean | ((c: BoxCable) => boolean)
+  touchPin?: boolean
 }) {
   const lay = useMemo(() => boxLayout(j), [j])
   const { W, H } = lay
@@ -76,8 +77,19 @@ export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, cl
   const shift = useRef(false), last = useRef<string | null>(null)
   const termOf = (k: string) => (k.startsWith('term:') ? k : plan.find((w) => w.key === k) ? `term:${plan.find((w) => w.key === k)!.terminal.id}` : k)
   const show = (k: string) => onHover(shift.current ? termOf(k) : k.startsWith('term:') || k.startsWith('dev:') ? null : k)
-  const enter = (k: string, e: { shiftKey: boolean }) => { last.current = k; shift.current = e.shiftKey; show(k) }
-  const leave = () => { last.current = null; onHover(null) }
+  // on a phone there is no Shift or hover: a tap pins the same "every wire on it" view, a second tap or a tap on empty space clears it
+  const pinned = useRef<string | null>(null), ptr = useRef('mouse'), down = useRef<{ x: number; y: number } | null>(null)
+  const enter = (k: string, e: { shiftKey: boolean }) => { if (pinned.current) return; last.current = k; shift.current = e.shiftKey; show(k) }
+  const leave = () => { last.current = null; if (!pinned.current) onHover(null) }
+  const isTap = (e: React.PointerEvent) => { ptr.current = e.pointerType; const d = down.current; return touchPin && e.pointerType !== 'mouse' && !!d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10 }
+  const tap = (k: string) => ({
+    onPointerUp: (e: React.PointerEvent) => {
+      if (!isTap(e) || (mode === 'steps' && !k.startsWith('term:') && !k.startsWith('dev:'))) return
+      e.stopPropagation(); const t = termOf(k); pinned.current = pinned.current === t ? null : t; onHover(pinned.current)
+    },
+  })
+  const pick = (k: string) => () => { if (ptr.current === 'mouse' || mode === 'steps' || !touchPin) onPick(idx(k)) }
+  useEffect(() => { pinned.current = null }, [j.box.id, mode])
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key !== 'Shift' || shift.current === (e.type === 'keydown')) return; shift.current = e.type === 'keydown'; if (last.current) show(last.current) }
     window.addEventListener('keydown', key); window.addEventListener('keyup', key)
@@ -123,7 +135,9 @@ export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, cl
   const tubeOd = (c: BoxCable) => (c.cores.length >= 5 ? 11 : /2[.,]5/.test(c.sub) ? 10 : 8.5)
 
   return (
-    <svg className={className ?? 'junction-svg'} viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={`Otvorena kutija ${j.box.label}`}>
+    <svg className={className ?? 'junction-svg'} viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={`Otvorena kutija ${j.box.label}`}
+      onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY } }}
+      onPointerUp={(e) => { if (isTap(e) && pinned.current) { pinned.current = null; onHover(null) } }}>
       <rect x={bx - mm(6)} y={by - mm(6)} width={mm(W + 12)} height={mm(H + 12)} rx={10} fill="#e4e1d8" stroke="#b9b5aa" />
       <rect x={bx} y={by} width={mm(W)} height={mm(H)} rx={6} fill="#f3f1ea" stroke="#8e8a80" strokeWidth={2} />
       {[[4, 4], [W - 4, 4], [4, H - 4], [W - 4, H - 4]].map(([cx, cy], i) => { const [x, y] = px(cx, cy); return <circle key={i} cx={x} cy={y} r={5} fill="#cfcbc0" stroke="#9a968c" /> })}
@@ -173,7 +187,7 @@ export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, cl
         const mine = hover && (r.wires.some((w) => wireState(w.key) === 'hl') || hover === `cable:${r.a.cable.id}` || hover === `cable:${r.b.cable.id}`)
         const state = mode === 'steps' ? (r.wires.some((w) => idx(w.key) === step) ? 'hl' : r.wires.every((w) => idx(w.key) > step) ? 'dim' : '') : hover ? (mine ? 'hl' : 'dim') : ''
         return (
-          <g key={key} className={`jc-wire jc-run ${state}`} data-tip={`${r.a.label} → ${r.b.label}: ${whole ? 'kabel samo prolazi, ništa ne reži' : `provučeno, ne reži: ${r.wires.map((w) => WIRE_LABEL[w.color]).join(', ')}`}`} onMouseEnter={(e) => enter(r.wires[0].key, e)} onMouseLeave={leave} onClick={() => onPick(idx(r.wires[0].key))}>
+          <g key={key} className={`jc-wire jc-run ${state}`} data-tip={`${r.a.label} → ${r.b.label}: ${whole ? 'kabel samo prolazi, ništa ne reži' : `provučeno, ne reži: ${r.wires.map((w) => WIRE_LABEL[w.color]).join(', ')}`}`} onMouseEnter={(e) => enter(r.wires[0].key, e)} onMouseLeave={leave} {...tap(r.wires[0].key)} onClick={pick(r.wires[0].key)}>
             <path d={c0.d} fill="none" stroke="#9a978f" strokeWidth={mm(band) + 1} strokeLinecap="round" opacity={whole ? 1 : 0.35} />
             <path d={c0.d} fill="none" stroke="#d9d7cf" strokeWidth={mm(band)} strokeLinecap="round" opacity={whole ? 1 : 0.5} />
             {!whole && r.wires.map((w, i) => {
@@ -201,7 +215,7 @@ export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, cl
           const [ex, ey] = px(b.x - b.n[0] * 11, b.y - b.n[1] * 11)
           const [sx, sy] = px(a.x - a.n[0] * 7, a.y - a.n[1] * 7)
           return (
-            <g key={w.key} className={`jc-wire ${wireState(w.key)}`} data-tip={`${w.cable ? w.cable.label : w.device?.label}: ${WIRE_LABEL[w.color]} → ${w.terminal.label}${w.note ? ` (${w.note})` : ''}`} onMouseEnter={(e) => enter(w.key, e)} onMouseLeave={leave} onClick={() => onPick(idx(w.key))}>
+            <g key={w.key} className={`jc-wire ${wireState(w.key)}`} data-tip={`${w.cable ? w.cable.label : w.device?.label}: ${WIRE_LABEL[w.color]} → ${w.terminal.label}${w.note ? ` (${w.note})` : ''}`} onMouseEnter={(e) => enter(w.key, e)} onMouseLeave={leave} {...tap(w.key)} onClick={pick(w.key)}>
               <path d={d} fill="none" stroke="rgba(0,0,0,.25)" strokeWidth={sw + 2} strokeLinecap="round" />
               <path d={d} fill="none" stroke={WIRE_HEX[w.color]} strokeWidth={sw} strokeLinecap="round" />
               {w.color === 'gnye' && <path d={d} fill="none" stroke="#f2d31b" strokeWidth={sw} strokeDasharray="7 9" />}
@@ -246,7 +260,7 @@ export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, cl
           for (let u = 0; u < k - 1; u++) { usedPorts.add(`${u}:${n - 1}`); usedPorts.add(`${u + 1}:0`) }
           const bridgeColor = pl.t.id.startsWith('L') && /^L(@|$)/.test(pl.t.id) ? WIRE_HEX.brown : /^N(@|$)/.test(pl.t.id) ? WIRE_HEX.blue : pl.t.id === 'PE' ? WIRE_HEX.gnye : WIRE_HEX.black
           return (
-            <g key={pl.t.id} className={`jc-wago ${hover?.startsWith('term:') || hover?.startsWith('dev:') ? (hover === `term:${pl.t.id}` || (hover.startsWith('dev:') && pl.t.wires.some((_, i) => touchesDevice(pl.t, i, hover.slice(4)))) ? 'hl' : 'dim') : ''}`} data-tip={`${pl.t.label} · ${pl.t.desc} · drži Shift za sve žice na ovom WAGO-u`} onMouseEnter={(e) => enter(`term:${pl.t.id}`, e)} onMouseLeave={leave}>
+            <g key={pl.t.id} className={`jc-wago ${hover?.startsWith('term:') || hover?.startsWith('dev:') ? (hover === `term:${pl.t.id}` || (hover.startsWith('dev:') && pl.t.wires.some((_, i) => touchesDevice(pl.t, i, hover.slice(4)))) ? 'hl' : 'dim') : ''}`} data-tip={`${pl.t.label} · ${pl.t.desc} · drži Shift za sve žice na ovom WAGO-u`} onMouseEnter={(e) => enter(`term:${pl.t.id}`, e)} onMouseLeave={leave} {...tap(`term:${pl.t.id}`)}>
               {Array.from({ length: k }, (_, u) => {
                 const ux = x + mm(u * (uw + GAP))
                 return (
@@ -298,7 +312,7 @@ export function JunctionCanvas({ j, plan, mode, step, hover, onHover, onPick, cl
         const pitch = pl.w / d.ports.length
         const what = ({ relay: 'releju', socket: 'utičnici', button: 'prekidaču', terminal: 'stezaljci' } as const)[d.kind]
         return (
-          <g key={d.el.id} className={`jc-wago ${hover?.startsWith('term:') || hover?.startsWith('dev:') ? (hover === `dev:${d.el.id}` ? 'hl' : 'dim') : ''}`} data-tip={`${d.el.label} · ${d.label} · drži Shift za sve žice na ${what}`} onMouseEnter={(e) => enter(`dev:${d.el.id}`, e)} onMouseLeave={leave}>
+          <g key={d.el.id} className={`jc-wago ${hover?.startsWith('term:') || hover?.startsWith('dev:') ? (hover === `dev:${d.el.id}` ? 'hl' : 'dim') : ''}`} data-tip={`${d.el.label} · ${d.label} · drži Shift za sve žice na ${what}`} onMouseEnter={(e) => enter(`dev:${d.el.id}`, e)} onMouseLeave={leave} {...tap(`dev:${d.el.id}`)}>
             <rect x={x + 2} y={y + 3} width={mm(pl.w)} height={mm(pl.h)} rx={4} fill="rgba(0,0,0,.18)" />
             <rect x={x} y={y} width={mm(pl.w)} height={mm(pl.h)} rx={4} fill={look.fill} stroke={look.stroke} strokeWidth={1.2} />
             {d.ports.map((p, i) => {

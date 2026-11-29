@@ -650,7 +650,55 @@ export const isBundleHead = (cableId: string, p: Project) => { const ms = bundle
 // Which signal each core of a cable carries, spread over its bundle: the first member takes L N PE and its spares,
 // a further member keeps PE on green-yellow, leaves blue unused and carries signals on every other core — unless
 // the rules let blue (and green-yellow) carry a return too.
-export interface CableLoad { signals: string[]; core: Map<WireColor, string | null>; missing: string[]; members: string[]; heads: boolean[] }
+export interface CableLoad { signals: string[]; core: Map<WireColor, string | null>; missing: string[]; members: string[]; heads: boolean[]; split?: CircuitSplit }
+// Several circuits between the same two places: each brings its own L PE, N only where that circuit needs it, and its own returns.
+export interface CircuitSplit { needed: number; has: number; groups: { needed: number; noN: boolean; first: Cable }[] }
+
+// The circuit an element belongs to: a light/socket by its cable, a switch by what it switches, a relay by its load.
+const loadCircOf = (id: string, p: Project) => { const circ = circuitsOf(p).byCable; for (const c of p.cables) if (cableEnds(c, p).some((e) => e?.id === id)) { const k = circ.get(c.id)?.id; if (k) return k } return undefined }
+function elementCircuit(e: WallElement | undefined, p: Project, depth = 0): string | undefined {
+  if (!e || depth > 3) return undefined
+  if (e.type === 'relay') return p.elements.filter((x) => x.feedRelayId === e.id).map((x) => loadCircOf(x.id, p)).find(Boolean)
+  if (e.type === 'switch' && e.relayId) return elementCircuit(el(p, e.relayId), p, depth + 1)
+  if (e.type === 'switch') return (e.controls ?? []).map((id) => loadCircOf(id, p)).find(Boolean)
+  return loadCircOf(e.id, p)
+}
+function signalCircuit(sig: string, p: Project): string | undefined {
+  const [kind, a, b] = sig.split(':')
+  if (kind === 'O' || kind === 'I') return elementCircuit(el(p, a), p)
+  if (kind === 'SW') return a === 'L' || a === '?' ? loadCircOf(b, p) : elementCircuit(el(p, a), p)
+  return undefined
+}
+// does circuit c use N at this place (a leaf cable or a device of that circuit; unknown devices count)
+function wantsNFor(place: WallElement, c: string, p: Project): boolean {
+  if (rulesOf(p).neutralEverywhere ? !place.noNeutral : place.withNeutral) return true
+  const circ = circuitsOf(p).byCable, sink: Check[] = []
+  for (const x of p.cables.filter((y) => isAtBox(y, place))) {
+    const r = resolveCable(x, place, p)
+    if (r.far.place && r.role !== 'feed') continue
+    if ((circ.get(x.id)?.id ?? c) === c && leafWires(r, place, p, sink).some((w) => w.terminal === 'N')) return true
+  }
+  return devicesIn(place, p).some((d) => (elementCircuit(d.el, p) ?? c) === c && devicePorts(d, p, sink).some((m) => m.terminal === 'N'))
+}
+// N crosses the bundle for circuit c only if both sides, walked over c's own cables, need it (or loop back)
+function circuitNeedsN(ids: string[], pl: [WallElement, WallElement], c: string, p: Project): boolean {
+  const circ = circuitsOf(p).byCable, skip = new Set(ids), adj = new Map<string, string[]>()
+  for (const x of p.cables) {
+    if (skip.has(x.id) || circ.get(x.id)?.id !== c) continue
+    const q = cablePlaces(x, p)
+    if (q) { adj.set(q[0].id, [...(adj.get(q[0].id) ?? []), q[1].id]); adj.set(q[1].id, [...(adj.get(q[1].id) ?? []), q[0].id]) }
+  }
+  const side = (start: WallElement, other: WallElement) => {
+    const seen = new Set([start.id]), queue = [start.id]
+    while (queue.length) {
+      const cur = queue.shift()!, e = el(p, cur)
+      if (cur === other.id || (e && wantsNFor(e, c, p))) return true
+      for (const n of adj.get(cur) ?? []) if (!seen.has(n)) { seen.add(n); queue.push(n) }
+    }
+    return false
+  }
+  return side(pl[0], pl[1]) && side(pl[1], pl[0])
+}
 const loadCache = new WeakMap<Project, Map<string, CableLoad>>()
 export function cableLoad(cableId: string, a: WallElement, b: WallElement, p: Project): CableLoad {
   let cache = loadCache.get(p)
@@ -663,6 +711,11 @@ export function cableLoad(cableId: string, a: WallElement, b: WallElement, p: Pr
   const extras = signals.filter((x) => !LNPE.includes(x))
   const blueOk = rulesOf(p).blueReturn
   const gnyeOk = rulesOf(p).gnyeReturn
+  if (heads.filter(Boolean).length > 1) {
+    const sp = splitLoad(members, heads, a, b, extras, p)
+    members.forEach((m, i) => { const l: CableLoad = { signals: sp.signals, core: sp.loads[i], missing: sp.missing, members: members.map((x) => x.type), heads, split: sp.split }; for (const id of m.ids) cache!.set(id, l) })
+    return cache.get(cableId) ?? { signals: sp.signals, core: new Map(), missing: sp.missing, members: [], heads: [] }
+  }
   let k = 0
   const loads = members.map((m, i) => {
     const core = new Map<WireColor, string | null>()
@@ -680,6 +733,38 @@ export function cableLoad(cableId: string, a: WallElement, b: WallElement, p: Pr
   return cache.get(cableId) ?? { signals, core: new Map(), missing, members: [], heads: [] }
 }
 
+function splitLoad(members: BundleMember[], heads: boolean[], a: WallElement, b: WallElement, extras: string[], p: Project) {
+  const circ = circuitsOf(p).byCable, { blueReturn: blueOk, gnyeReturn: gnyeOk } = rulesOf(p)
+  const ck = (m: BundleMember) => circ.get(m.first.id)?.id ?? ''
+  const groups = [...new Set(members.map(ck))], ids = members.flatMap((m) => m.ids)
+  const needN = new Map(groups.map((g) => [g, circuitNeedsN(ids, [a, b], g, p)]))
+  const own = new Map(groups.map((g) => [g, extras.filter((s) => signalCircuit(s, p) === g)]))
+  const loose = extras.filter((s) => !groups.includes(signalCircuit(s, p) ?? '\0'))
+  const loads = members.map((m, i) => {
+    const q = own.get(ck(m))!, core = new Map<WireColor, string | null>()
+    for (const c of coreColors(m.type)) {
+      if (heads[i] && c === 'brown') core.set(c, 'L')
+      else if (c === 'gnye') core.set(c, !heads[i] && gnyeOk && q.length ? q.shift()! : 'PE')
+      else if (c === 'blue' && heads[i] && needN.get(ck(m))) core.set(c, 'N')
+      else if (c === 'blue' && !blueOk) core.set(c, null)
+      else core.set(c, q.shift() ?? null)
+    }
+    return core
+  })
+  // returns of no known circuit take any free core left
+  for (const core of loads) for (const [c, v] of core) if (v === null && loose.length && (c !== 'blue' || blueOk)) core.set(c, loose.shift()!)
+  const missing = [...groups.flatMap((g) => own.get(g)!), ...loose]
+  const cap = (m: BundleMember, i: number) => coreColors(m.type).filter((c) => c === 'blue' ? (heads[i] && needN.get(ck(m))) || blueOk : c === 'gnye' ? heads[i] || gnyeOk : true).length
+  const gNeed = (g: string) => 2 + (needN.get(g) ? 1 : 0) + extras.filter((s) => signalCircuit(s, p) === g).length
+  const split: CircuitSplit = {
+    needed: groups.reduce((n, g) => n + gNeed(g), 0) + extras.filter((s) => !groups.includes(signalCircuit(s, p) ?? '\0')).length,
+    has: members.reduce((n, m, i) => n + cap(m, i), 0),
+    groups: groups.map((g) => ({ needed: gNeed(g), noN: !needN.get(g), first: members.find((m) => ck(m) === g)!.first })),
+  }
+  const signals = [...LNPE.filter((s) => s !== 'N' || groups.some((g) => needN.get(g))), ...extras]
+  return { signals, loads, missing, split }
+}
+
 export interface CableNeeds { signals: string[]; needed: number; has: number; suggest: string; fix: string[] | null; rows: { color: WireColor; sig: string | null }[]; missing: string[]; members: string[]; places: [WallElement, WallElement] }
 export function cableNeeds(c: Cable, p: Project): CableNeeds | null {
   const places = cablePlaces(c, p)
@@ -689,11 +774,15 @@ export function cableNeeds(c: Cable, p: Project): CableNeeds | null {
   const gnye = rulesOf(p).gnyeReturn
   const noN = !load.signals.includes('N')
   // every further circuit in the bundle brings its own L N PE
-  const needed = load.signals.length + (load.heads.filter(Boolean).length - 1) * (noN ? 2 : 3)
-  const has = bundleSlots(load.members, blue, gnye, noN, load.heads)
+  const sp = load.split
+  const needed = sp ? sp.needed : load.signals.length + (load.heads.filter(Boolean).length - 1) * (noN ? 2 : 3)
+  const has = sp ? sp.has : bundleSlots(load.members, blue, gnye, noN, load.heads)
   const first = bundleMembers(c.id, p)[0]?.first ?? c
   const heavy = load.signals.some((s) => heavyOutput(s, p) && loadPast(c, s, p))
-  const fix = suggestCables(needed, Math.max(minSectionFor(first, p), sectionOf(load.members[0] ?? c.type)), cableStockOf(p), heavy ? 2.5 : 1.5, blue, gnye, noN)
+  const stock = cableStockOf(p)
+  // one cable per circuit, each sized for its own cores
+  const per = sp?.groups.map((g) => suggestCables(g.needed, Math.max(minSectionFor(g.first, p), sectionOf(thinnest(g.first, p).type)), stock, heavy ? 2.5 : 1.5, blue, gnye, g.noN))
+  const fix = per ? (per.every((x) => x?.length === 1) ? per.map((x) => x![0]) : null) : suggestCables(needed, Math.max(minSectionFor(first, p), sectionOf(load.members[0] ?? c.type)), stock, heavy ? 2.5 : 1.5, blue, gnye, noN)
   const suggest = fix ? fix.map(cableShort).join(' + ') : `${needed} žila`
   const rows = coreColors(thinnest(c, p).type).map((color) => ({ color, sig: load.core.get(color) ?? null }))
   return { signals: load.signals, needed, has, suggest, fix, rows, missing: load.missing, members: load.members, places: [places[0], places[1]] }

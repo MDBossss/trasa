@@ -112,7 +112,8 @@ export function JunctionsView({ elementId }: { elementId: string | null }) {
       </div>
       {j ? (
         <div className="junction-main">
-          <ZoomPane><JunctionCanvas j={j} plan={plan} mode={mode} step={step} hover={hover} onHover={setHover} onPick={(i) => { setMode('steps'); setStep(i) }} /></ZoomPane>
+          <ZoomPane><JunctionCanvas touchPin j={j} plan={plan} mode={mode} step={step} hover={hover} onHover={setHover} onPick={(i) => { setMode('steps'); setStep(i) }} /></ZoomPane>
+          {mode === 'all' && <p className="muted jc-hint">Dodirni WAGO, prekidač, utičnicu ili žicu: istaknu se sve žice spojene na njih. Dodirni opet ili prazno mjesto za poništavanje.</p>}
           {mode === 'steps' && cur && (
             <div className="stepbar">
               <button onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} aria-label="Natrag"><Icon.prev /></button>
@@ -200,8 +201,8 @@ export function JunctionsView({ elementId }: { elementId: string | null }) {
           <RoomScheme junctions={junctions} roomId={roomCtx && project.rooms.some((r) => r.id === roomCtx) ? roomCtx : j.room.id} onOpen={(id) => { setScheme(false); setMode('all'); setStep(0); pick(id) }} />
         ) : j ? (
           <div className="junction-stage">
-            <JunctionCanvas j={j} plan={plan} mode={mode} step={step} hover={hover} onHover={setHover} onPick={(i) => { setMode('steps'); setStep(i) }} />
-            {mode === 'all' && <p className="muted jc-hint">Drži <kbd>Shift</kbd> i prijeđi mišem preko WAGO-a, prekidača, utičnice ili žice: istaknu se sve žice spojene na njih.</p>}
+            <JunctionCanvas touchPin j={j} plan={plan} mode={mode} step={step} hover={hover} onHover={setHover} onPick={(i) => { setMode('steps'); setStep(i) }} />
+            {mode === 'all' && <p className="muted jc-hint">Drži <kbd>Shift</kbd> i prijeđi mišem preko WAGO-a, prekidača, utičnice ili žice: istaknu se sve žice spojene na njih. Na tabletu: dodirni.</p>}
             {mode === 'steps' && cur && (
               <div className="stepbar">
                 <button onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}><Icon.prev /> Natrag</button>
