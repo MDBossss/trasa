@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-11-29T09:08:30.141Z",
+ "savedAt": "2026-12-03T14:25:57.939Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -7940,6 +7940,16 @@
     "label": "ZV1",
     "slotOrder": 0,
     "feedOutput": 1
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 1,
+    "type": "socket",
+    "xM": 1.54,
+    "zM": 0.72,
+    "note": "",
+    "id": "ty2xzmny",
+    "label": "U161"
    }
   ],
   "cables": [
@@ -13784,6 +13794,22 @@
     "note": "",
     "id": "syw9ta7k",
     "circuit": "ltybv1m6"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 1,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "ty2xzmny"
+    },
+    "to": {
+     "kind": "element",
+     "id": "iy6knzmd"
+    },
+    "via": [],
+    "note": "",
+    "id": "1jki8t1b"
    }
   ],
   "categories": [
@@ -13905,8 +13931,8 @@
  "ui": {
   "view": {
    "kind": "room",
-   "roomId": "j02a68g1",
-   "wall": 1
+   "roomId": "z6exkgda",
+   "wall": 0
   }
  }
 }
