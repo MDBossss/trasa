@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-03T14:33:08.056Z",
+ "savedAt": "2026-12-03T14:35:01.697Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5579,7 +5579,7 @@
     "type": "appliance",
     "xM": 0.96,
     "zM": 0.94,
-    "note": "",
+    "note": "40 od gotovog poda",
     "id": "nppib216",
     "label": "UR2"
    },
@@ -5589,7 +5589,7 @@
     "type": "appliance",
     "xM": 1.35,
     "zM": 0.89,
-    "note": "",
+    "note": "ide u ovu kitiju sa uticnicama",
     "id": "znn4t95x",
     "label": "UR3",
     "appliance": "oven"
@@ -7937,7 +7937,7 @@
     "type": "socket",
     "xM": 1.54,
     "zM": 0.72,
-    "note": "",
+    "note": "40 od gotovog poda",
     "id": "ty2xzmny",
     "label": "U161"
    }
@@ -13890,7 +13890,7 @@
   "view": {
    "kind": "room",
    "roomId": "z6exkgda",
-   "wall": 0
+   "wall": 2
   }
  }
 }
