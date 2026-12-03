@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-03T14:25:57.939Z",
+ "savedAt": "2026-12-03T14:30:26.069Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5835,16 +5835,6 @@
    {
     "roomId": "z6exkgda",
     "wall": 0,
-    "type": "box",
-    "xM": 2.13,
-    "zM": 1.63,
-    "note": "",
-    "id": "xw9co270",
-    "label": "K26"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 0,
     "type": "light",
     "xM": 0.86,
     "zM": 2.11,
@@ -9195,41 +9185,6 @@
     "wall": 2,
     "type": "NYM-J 3x2.5",
     "from": {
-     "kind": "element",
-     "id": "9cgabio4"
-    },
-    "to": {
-     "kind": "corner",
-     "corner": 2,
-     "zM": 2.48
-    },
-    "via": [],
-    "note": "",
-    "id": "ah5zfm3t"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 1,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "corner",
-     "corner": 2,
-     "zM": 2.48
-    },
-    "to": {
-     "kind": "corner",
-     "corner": 1,
-     "zM": 2.5
-    },
-    "via": [],
-    "note": "",
-    "id": "ro5stu3b"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 2,
-    "type": "NYM-J 3x2.5",
-    "from": {
      "kind": "exit",
      "conduitId": "eh00j35m",
      "end": "start"
@@ -9241,38 +9196,6 @@
     "via": [],
     "note": "",
     "id": "t6h3a3yq"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 0,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "element",
-     "id": "xw9co270"
-    },
-    "to": {
-     "kind": "element",
-     "id": "k2tjxcbn"
-    },
-    "via": [],
-    "note": "",
-    "id": "58wq5tvp"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 0,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "element",
-     "id": "xw9co270"
-    },
-    "to": {
-     "kind": "element",
-     "id": "v9e4pw6f"
-    },
-    "via": [],
-    "note": "",
-    "id": "trcj01a5"
    },
    {
     "roomId": "z6exkgda",
@@ -9344,23 +9267,6 @@
     ],
     "note": "",
     "id": "ono3cytb"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 0,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "corner",
-     "corner": 1,
-     "zM": 2.5
-    },
-    "to": {
-     "kind": "element",
-     "id": "xw9co270"
-    },
-    "via": [],
-    "note": "",
-    "id": "2r93og6s"
    },
    {
     "roomId": "z6exkgda",
@@ -13676,58 +13582,6 @@
     "id": "o8vi2z19"
    },
    {
-    "roomId": "z6exkgda",
-    "wall": 2,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "element",
-     "id": "9cgabio4"
-    },
-    "to": {
-     "kind": "corner",
-     "corner": 2,
-     "zM": 2.48
-    },
-    "via": [],
-    "note": "",
-    "id": "ah6u4458"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 1,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "corner",
-     "corner": 2,
-     "zM": 2.48
-    },
-    "to": {
-     "kind": "corner",
-     "corner": 1,
-     "zM": 2.5
-    },
-    "via": [],
-    "note": "",
-    "id": "ks46d7s4"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 0,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "corner",
-     "corner": 1,
-     "zM": 2.5
-    },
-    "to": {
-     "kind": "element",
-     "id": "xw9co270"
-    },
-    "via": [],
-    "note": "",
-    "id": "m06isa32"
-   },
-   {
     "roomId": "fb7su35f",
     "wall": 3,
     "type": "NYM-J 3x2.5",
@@ -13810,6 +13664,110 @@
     "via": [],
     "note": "",
     "id": "1jki8t1b"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 2,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "9cgabio4"
+    },
+    "to": {
+     "kind": "corner",
+     "corner": 2,
+     "zM": 2.43
+    },
+    "via": [],
+    "note": "",
+    "id": "4ceonbsc"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 1,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "corner",
+     "corner": 2,
+     "zM": 2.43
+    },
+    "to": {
+     "kind": "corner",
+     "corner": 1,
+     "zM": 2.49
+    },
+    "via": [],
+    "note": "",
+    "id": "ysgjhlpb"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 0,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "corner",
+     "corner": 1,
+     "zM": 2.49
+    },
+    "to": {
+     "kind": "element",
+     "id": "k2tjxcbn"
+    },
+    "via": [],
+    "note": "",
+    "id": "9me8gxmd"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 0,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "element",
+     "id": "v9e4pw6f"
+    },
+    "to": {
+     "kind": "corner",
+     "corner": 1,
+     "zM": 2.54
+    },
+    "via": [],
+    "note": "",
+    "id": "bk9ucq33"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 1,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "corner",
+     "corner": 1,
+     "zM": 2.54
+    },
+    "to": {
+     "kind": "corner",
+     "corner": 2,
+     "zM": 2.58
+    },
+    "via": [],
+    "note": "",
+    "id": "jchp444g"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 2,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "corner",
+     "corner": 2,
+     "zM": 2.58
+    },
+    "to": {
+     "kind": "element",
+     "id": "9cgabio4"
+    },
+    "via": [],
+    "note": "",
+    "id": "2lid6nxr"
    }
   ],
   "categories": [
