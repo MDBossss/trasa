@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-03T14:30:26.069Z",
+ "savedAt": "2026-12-03T14:33:08.056Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5568,7 +5568,7 @@
     "type": "appliance",
     "xM": 0.96,
     "zM": 1.42,
-    "note": "zapravo uticnica unutar kabineta",
+    "note": "zapravo uticnica unutar kabineta 170cm od poda",
     "id": "bi1a0sut",
     "label": "UR1",
     "appliance": "hood"
@@ -5804,7 +5804,7 @@
     "type": "ledpsu",
     "xM": 0.45,
     "zM": 1.39,
-    "note": "ostaviti kabel samo",
+    "note": "ostaviti kabel samo, 170 cm od poda",
     "id": "dg1hdfey",
     "label": "N1",
     "ledM": 2,
@@ -5816,7 +5816,7 @@
     "type": "ledpsu",
     "xM": 1.94,
     "zM": 1.4,
-    "note": "ostaviti kabel samo",
+    "note": "ostaviti kabel samo, 170cm od poda",
     "id": "v9e4pw6f",
     "label": "N2",
     "ledM": 2.5,
