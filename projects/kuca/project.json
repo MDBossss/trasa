@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-03T14:35:01.697Z",
+ "savedAt": "2026-12-06T10:34:06.476Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5777,8 +5777,7 @@
     "slotOrder": 1,
     "modules": 2,
     "controls": [
-     "dg1hdfey",
-     "v9e4pw6f"
+     "dg1hdfey"
     ]
    },
    {
@@ -5808,18 +5807,6 @@
     "id": "dg1hdfey",
     "label": "N1",
     "ledM": 2,
-    "feedOutput": 1
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 0,
-    "type": "ledpsu",
-    "xM": 1.94,
-    "zM": 1.4,
-    "note": "ostaviti kabel samo, 170cm od poda",
-    "id": "v9e4pw6f",
-    "label": "N2",
-    "ledM": 2.5,
     "feedOutput": 1
    },
    {
@@ -7940,6 +7927,28 @@
     "note": "40 od gotovog poda",
     "id": "ty2xzmny",
     "label": "U161"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 0,
+    "type": "ledstrip",
+    "xM": 1.81,
+    "zM": 1.32,
+    "note": "",
+    "id": "eqlgdfjw",
+    "label": "T8",
+    "ledM": 0.2
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 2,
+    "type": "ledstrip",
+    "xM": 0.45,
+    "zM": 1.23,
+    "note": "",
+    "id": "i4kifw88",
+    "label": "T9",
+    "ledM": 0.3
    }
   ],
   "cables": [
@@ -13719,55 +13728,71 @@
    },
    {
     "roomId": "z6exkgda",
-    "wall": 0,
-    "type": "NYM-J 3x1.5",
+    "wall": 2,
+    "type": "upravljački 2x0.75",
     "from": {
      "kind": "element",
-     "id": "v9e4pw6f"
+     "id": "dg1hdfey"
     },
     "to": {
-     "kind": "corner",
-     "corner": 1,
-     "zM": 2.54
+     "kind": "element",
+     "id": "i4kifw88"
     },
     "via": [],
     "note": "",
-    "id": "bk9ucq33"
-   },
-   {
-    "roomId": "z6exkgda",
-    "wall": 1,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "corner",
-     "corner": 1,
-     "zM": 2.54
-    },
-    "to": {
-     "kind": "corner",
-     "corner": 2,
-     "zM": 2.58
-    },
-    "via": [],
-    "note": "",
-    "id": "jchp444g"
+    "id": "413ck8o3"
    },
    {
     "roomId": "z6exkgda",
     "wall": 2,
-    "type": "NYM-J 3x1.5",
+    "type": "upravljački 2x0.75",
     "from": {
-     "kind": "corner",
-     "corner": 2,
-     "zM": 2.58
+     "kind": "element",
+     "id": "dg1hdfey"
     },
     "to": {
-     "kind": "element",
-     "id": "9cgabio4"
+     "kind": "corner",
+     "corner": 2,
+     "zM": 2.51
     },
     "via": [],
     "note": "",
-    "id": "2lid6nxr"
+    "id": "pqoipfa8"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 1,
+    "type": "upravljački 2x0.75",
+    "from": {
+     "kind": "corner",
+     "corner": 2,
+     "zM": 2.51
+    },
+    "to": {
+     "kind": "corner",
+     "corner": 1,
+     "zM": 2.57
+    },
+    "via": [],
+    "note": "",
+    "id": "5z2kwgn0"
+   },
+   {
+    "roomId": "z6exkgda",
+    "wall": 0,
+    "type": "upravljački 2x0.75",
+    "from": {
+     "kind": "corner",
+     "corner": 1,
+     "zM": 2.57
+    },
+    "to": {
+     "kind": "element",
+     "id": "eqlgdfjw"
+    },
+    "via": [],
+    "note": "",
+    "id": "k5j650v9"
    }
   ],
   "categories": [
