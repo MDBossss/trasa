@@ -6,6 +6,8 @@ import { socket15Of, rulesOf, cableStockOf, cableShort, frameSlots, frameName, C
 import { BOX_CATALOG, manifoldsOf, thermostatsOf, ledWatts, psuWatts, stripsOf, suppliesOf, cableIssues, cableNeeds, chainCables, circuitsOf, resolveCable, roleLabel, terminalMeta } from '../junction'
 import { Icon } from './Icons'
 import { wireSwatch } from './JunctionCanvas'
+import { NoteField } from './NoteField'
+import { useMobile } from '../mobile'
 
 // smallest NYM-J of the same cross-section that has enough cores
 
@@ -23,6 +25,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
   const project = useStore((s) => s.project)
   const selectedId = useStore((s) => s.selectedId)
   const { select, setView, setWallPhoto, updateRoom, updateElement, updateCable, addCable, removeSelected, setWallTool } = useStore.getState()
+  const mobile = useMobile()
   const allLights = project.elements.filter((e) => e.type === 'light' || e.type === 'ledpsu' || e.type === 'gong')
   const roomLights = allLights.filter((e) => e.roomId === room.id)
   const relays = project.elements.filter((e) => e.type === 'relay')
@@ -122,6 +125,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
             <h3>{ELEMENT_META[el.type].label}</h3>
             <button className="icon-btn danger" onClick={removeSelected} title="Obriši (Delete)" aria-label="Obriši element"><Icon.trash /></button>
           </div>
+          {mobile && <NoteField key={el.id} value={el.note} onCommit={(note) => updateElement(el.id, { note })} />}
           <label>Oznaka <input value={el.label} onChange={(e) => updateElement(el.id, { label: e.target.value })} /></label>
           <label>
             Tip
@@ -384,7 +388,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
             <label>Od lijevo (m) <input type="number" step={0.01} value={el.xM} onChange={(e) => updateElement(el.id, { xM: +e.target.value || 0 })} /></label>
             <label>Visina (m) <input type="number" step={0.01} value={el.zM} onChange={(e) => updateElement(el.id, { zM: +e.target.value || 0 })} /></label>
           </div>
-          <label>Bilješka <textarea rows={2} value={el.note} onChange={(e) => updateElement(el.id, { note: e.target.value })} /></label>
+          {!mobile && <NoteField key={el.id} value={el.note} onCommit={(note) => updateElement(el.id, { note })} />}
         </section>
       )}
 
@@ -394,6 +398,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
             <h3>Kabel</h3>
             <button className="icon-btn danger" onClick={removeSelected} title="Obriši (Delete)" aria-label="Obriši kabel"><Icon.trash /></button>
           </div>
+          {mobile && <NoteField key={cable.id} value={cable.note} onCommit={(note) => updateCable(cable.id, { note })} />}
           <label>
             Tip
             <select value={cable.type} onChange={(e) => { const t = e.target.value; chainCables(cable, project).forEach((x) => updateCable(x.id, { type: t })) }}>
@@ -483,7 +488,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
             )
           })()}
           <div className="stat"><span>Duljina na zidu</span><b>{cableLengthM(cable, ctx).toFixed(2)} m</b><span className="muted">{cable.via.length} lomova</span></div>
-          <label>Bilješka <textarea rows={2} value={cable.note} onChange={(e) => updateCable(cable.id, { note: e.target.value })} /></label>
+          {!mobile && <NoteField key={cable.id} value={cable.note} onCommit={(note) => updateCable(cable.id, { note })} />}
         </section>
       )}
 

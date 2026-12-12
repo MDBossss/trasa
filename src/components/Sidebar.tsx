@@ -6,6 +6,7 @@ import { conduitTouchesRoom } from '../walls'
 import { uid } from '../store'
 import { detectSkew } from '../images'
 import { Icon } from './Icons'
+import { NoteField } from './NoteField'
 
 export function Sidebar({ part }: { part?: 'nav' | 'props' } = {}) {
   const nav = !part || part === 'nav', props = !part || part === 'props'
@@ -75,7 +76,7 @@ export function Sidebar({ part }: { part?: 'nav' | 'props' } = {}) {
           </div>
           <label>Od <input value={conduit.from} placeholder="npr. ormar" onChange={(e) => updateConduit(conduit.id, { from: e.target.value })} /></label>
           <label>Do <input value={conduit.to} placeholder="npr. DS.K1" onChange={(e) => updateConduit(conduit.id, { to: e.target.value })} /></label>
-          <label>Bilješka <textarea rows={2} value={conduit.note} onChange={(e) => updateConduit(conduit.id, { note: e.target.value })} /></label>
+          <NoteField key={conduit.id} value={conduit.note} onCommit={(note) => updateConduit(conduit.id, { note })} />
           <div className="stat"><span>Duljina</span><b>{fmtMeters(polylineLength(conduit.points), ppm)}</b><span className="muted">{conduit.points.length} točaka</span></div>
         </section>
       )}
