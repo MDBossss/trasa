@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-06T10:34:06.476Z",
+ "savedAt": "2026-12-12T09:43:55.700Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5969,8 +5969,8 @@
     "roomId": "icogq6ir",
     "wall": 5,
     "type": "modbox",
-    "xM": 3.27,
-    "zM": 1.11,
+    "xM": 3.2600183988397666,
+    "zM": 1.1,
     "note": "",
     "id": "wm9b12lo",
     "label": "D53",
@@ -6027,7 +6027,7 @@
     "type": "appliance",
     "xM": 3.2099999999999995,
     "zM": 1.56,
-    "note": "220cm od poda\n40cm od stropa\n\nostaviti extra kabela ako ce se kopcat vani ili unutra 2m, pa ako ce se kopcat se povuce unutra, plus rupa za van fi 80",
+    "note": "220cm od poda\n20cm od stropa\ndolaz ide samo van onda od te do svake klime\n\nostaviti extra kabela ako ce se kopcat vani ili unutra 2m, pa ako ce se kopcat se povuce unutra, plus rupa za van fi 80",
     "id": "gktbkynx",
     "label": "UR4",
     "appliance": "ac"
@@ -13914,8 +13914,8 @@
  "ui": {
   "view": {
    "kind": "room",
-   "roomId": "z6exkgda",
-   "wall": 2
+   "roomId": "icogq6ir",
+   "wall": 5
   }
  }
 }
