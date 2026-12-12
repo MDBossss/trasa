@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-12T10:20:24.862Z",
+ "savedAt": "2026-12-12T10:24:54.581Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -1383,7 +1383,7 @@
     "diameter": 20,
     "points": [
      {
-      "x": 1243.362814302854,
+      "x": 1249.0200253338896,
       "y": 1087.824445683792
      },
      {
@@ -1396,7 +1396,7 @@
     "note": "",
     "categoryId": "rasvjeta",
     "exitZ": {
-     "start": 2.35,
+     "start": 2.31,
      "end": 2.08
     }
    },
@@ -1407,7 +1407,7 @@
     "diameter": 20,
     "points": [
      {
-      "x": 1263.9549620415796,
+      "x": 1259.2030051897536,
       "y": 1088.8235323944473
      },
      {
@@ -1420,7 +1420,7 @@
     "note": "",
     "categoryId": "rasvjeta",
     "exitZ": {
-     "start": 2.25,
+     "start": 2.32,
      "end": 2.37
     }
    },
@@ -1431,7 +1431,7 @@
     "diameter": 20,
     "points": [
      {
-      "x": 1276.17463828286,
+      "x": 1264.860216220789,
       "y": 1089.1822863655389
      },
      {
@@ -1444,7 +1444,7 @@
     "note": "",
     "categoryId": "rasvjeta",
     "exitZ": {
-     "start": 2.28,
+     "start": 2.32,
      "end": 2.39
     }
    },
@@ -1455,7 +1455,7 @@
     "diameter": 20,
     "points": [
      {
-      "x": 1259.2030051897534,
+      "x": 1254.6772363649252,
       "y": 1085.5615612713777
      },
      {
@@ -1468,7 +1468,7 @@
     "note": "",
     "categoryId": "dolaz",
     "exitZ": {
-     "start": 2.4
+     "start": 2.32
     }
    },
    {
@@ -1849,126 +1849,6 @@
     "categoryId": "internet",
     "exitZ": {
      "end": 1.72
-    }
-   },
-   {
-    "id": "h4jkcunl",
-    "name": "LAMPA STOL (LAMPA 3)",
-    "color": "#3cb44b",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1378.0044368415,
-      "y": 1255.277892202444
-     },
-     {
-      "x": 1359.9013615421864,
-      "y": 1084.4301190651706
-     },
-     {
-      "x": 1252.414351952511,
-      "y": 1084.4301190651706
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "rasvjeta",
-    "exitZ": {
-     "start": 1.93,
-     "end": 2.35
-    }
-   },
-   {
-    "id": "f84ghq05",
-    "name": "LAMPA UL HODNIK (LAMPA 5)",
-    "color": "#3cb44b",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1280.7004071076885,
-      "y": 1088.955887889999
-     },
-     {
-      "x": 1356.507034923565,
-      "y": 1088.955887889999
-     },
-     {
-      "x": 1368.9528991918432,
-      "y": 1255.3496123057273
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "rasvjeta",
-    "exitZ": {
-     "start": 2.28,
-     "end": 2.01
-    }
-   },
-   {
-    "id": "pwv07oj0",
-    "name": "LAMPA SREDINA (LAMPA 4)",
-    "color": "#3cb44b",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1268.2545428394103,
-      "y": 1088.955887889999
-     },
-     {
-      "x": 1286.9797216785173,
-      "y": 1091.9616118246404
-     },
-     {
-      "x": 1353.7348118447367,
-      "y": 1091.9616118246404
-     },
-     {
-      "x": 1389.318858903571,
-      "y": 1256.0207317246711
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "rasvjeta",
-    "exitZ": {
-     "start": 2.25,
-     "end": 1.88
-    }
-   },
-   {
-    "id": "2liyuvpx",
-    "name": "DOLAZ NASTAVAK BORAVAK",
-    "color": "#ff0000",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1262.5973318083747,
-      "y": 1085.5615612713777
-     },
-     {
-      "x": 1287.8927029865924,
-      "y": 1094.5440545078243
-     },
-     {
-      "x": 1350.1220243279834,
-      "y": 1094.5440545078243
-     },
-     {
-      "x": 1353.7348118447367,
-      "y": 1254.0774055830266
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "dolaz",
-    "exitZ": {
-     "start": 2.4,
-     "end": 1.91
     }
    },
    {
@@ -2669,6 +2549,34 @@
     "categoryId": "dolaz",
     "exitZ": {
      "end": 2.57
+    }
+   },
+   {
+    "id": "09obz020",
+    "name": "ZA PREKIDACE 2",
+    "color": "#06b6b4",
+    "diameter": 20,
+    "points": [
+     {
+      "x": 1378.0044368415,
+      "y": 1249.6206811714085
+     },
+     {
+      "x": 1365.6961954115884,
+      "y": 1093.587390171619
+     },
+     {
+      "x": 1269.3859850456176,
+      "y": 1087.480532438418
+     }
+    ],
+    "from": "",
+    "to": "",
+    "note": "",
+    "categoryId": "todo",
+    "exitZ": {
+     "start": 1.95,
+     "end": 2.2
     }
    }
   ],
@@ -6482,7 +6390,8 @@
     "note": "",
     "id": "6zonyc4p",
     "label": "K30",
-    "boxSize": "30 × 20"
+    "boxSize": "30 × 20",
+    "depth": "duboka"
    },
    {
     "roomId": "akuvhdws",
@@ -7694,16 +7603,6 @@
     "label": "R24"
    },
    {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "box",
-    "xM": 2.1900000000000004,
-    "zM": 1.67,
-    "note": "",
-    "id": "k9g6rwe7",
-    "label": "K35"
-   },
-   {
     "roomId": "akuvhdws",
     "wall": 1,
     "type": "light",
@@ -7963,6 +7862,17 @@
     "label": "U162",
     "slotOrder": 3,
     "socketKind": "rj45"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "box",
+    "xM": 0.37,
+    "zM": 1.92,
+    "note": "",
+    "id": "nf5ov44s",
+    "label": "K40",
+    "boxSize": "10 × 12"
    }
   ],
   "cables": [
@@ -9783,24 +9693,6 @@
    },
    {
     "roomId": "icogq6ir",
-    "wall": 1,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "q9e1ulp3",
-     "end": "start"
-    },
-    "to": {
-     "kind": "exit",
-     "conduitId": "h4jkcunl",
-     "end": "end"
-    },
-    "via": [],
-    "note": "",
-    "id": "cnjxixen"
-   },
-   {
-    "roomId": "icogq6ir",
     "wall": 0,
     "type": "NYM-J 3x1.5",
     "from": {
@@ -9903,24 +9795,6 @@
    },
    {
     "roomId": "icogq6ir",
-    "wall": 1,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "f84ghq05",
-     "end": "start"
-    },
-    "to": {
-     "kind": "exit",
-     "conduitId": "05upx1tl",
-     "end": "start"
-    },
-    "via": [],
-    "note": "",
-    "id": "y56lijgo"
-   },
-   {
-    "roomId": "icogq6ir",
     "wall": 3,
     "type": "NYM-J 3x1.5",
     "from": {
@@ -9935,24 +9809,6 @@
     "via": [],
     "note": "",
     "id": "jezi9ri1"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 1,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "pwv07oj0",
-     "end": "start"
-    },
-    "to": {
-     "kind": "exit",
-     "conduitId": "1b640pzk",
-     "end": "start"
-    },
-    "via": [],
-    "note": "",
-    "id": "ejlj7jy0"
    },
    {
     "roomId": "icogq6ir",
@@ -9986,24 +9842,6 @@
     "via": [],
     "note": "",
     "id": "aljealnx"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 1,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "2liyuvpx",
-     "end": "start"
-    },
-    "to": {
-     "kind": "exit",
-     "conduitId": "davll9rw",
-     "end": "start"
-    },
-    "via": [],
-    "note": "",
-    "id": "pm21bjk3"
    },
    {
     "roomId": "icogq6ir",
@@ -12584,90 +12422,6 @@
     "circuit": "ltybv1m6"
    },
    {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "pwv07oj0",
-     "end": "end"
-    },
-    "to": {
-     "kind": "element",
-     "id": "k9g6rwe7"
-    },
-    "via": [],
-    "note": "",
-    "id": "q8nr23e8"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "h4jkcunl",
-     "end": "start"
-    },
-    "to": {
-     "kind": "element",
-     "id": "k9g6rwe7"
-    },
-    "via": [],
-    "note": "",
-    "id": "4gdj9azj"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "f84ghq05",
-     "end": "end"
-    },
-    "to": {
-     "kind": "element",
-     "id": "k9g6rwe7"
-    },
-    "via": [],
-    "note": "",
-    "id": "b0lmowq7"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "2liyuvpx",
-     "end": "end"
-    },
-    "to": {
-     "kind": "element",
-     "id": "k9g6rwe7"
-    },
-    "via": [],
-    "note": "",
-    "id": "5glm92wt"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "element",
-     "id": "k9g6rwe7"
-    },
-    "to": {
-     "kind": "element",
-     "id": "2qjqdzdw"
-    },
-    "via": [],
-    "note": "",
-    "id": "a21337p6"
-   },
-   {
     "roomId": "akuvhdws",
     "wall": 5,
     "type": "NYM-J 5x1.5",
@@ -12780,22 +12534,6 @@
     "via": [],
     "note": "",
     "id": "4ommm79f"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 3,
-    "type": "NYM-J 3x1.5",
-    "from": {
-     "kind": "element",
-     "id": "k9g6rwe7"
-    },
-    "to": {
-     "kind": "element",
-     "id": "2qjqdzdw"
-    },
-    "via": [],
-    "note": "",
-    "id": "e1m0pvcv"
    },
    {
     "roomId": "akuvhdws",
@@ -13789,6 +13527,142 @@
     ],
     "note": "",
     "id": "bhccqffe"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "q9e1ulp3",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "nf5ov44s"
+    },
+    "via": [],
+    "note": "",
+    "id": "abmrkllp"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "davll9rw",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "nf5ov44s"
+    },
+    "via": [],
+    "note": "",
+    "id": "g2tik2ra"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "1b640pzk",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "nf5ov44s"
+    },
+    "via": [],
+    "note": "",
+    "id": "y69fd8y7"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "05upx1tl",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "nf5ov44s"
+    },
+    "via": [],
+    "note": "",
+    "id": "sn4mbgz4"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "nf5ov44s"
+    },
+    "to": {
+     "kind": "exit",
+     "conduitId": "09obz020",
+     "end": "end"
+    },
+    "via": [],
+    "note": "",
+    "id": "bzvazjz4"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 3,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "09obz020",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "2qjqdzdw"
+    },
+    "via": [],
+    "note": "",
+    "id": "5ab437fe"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 3,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "09obz020",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "2qjqdzdw"
+    },
+    "via": [],
+    "note": "",
+    "id": "4bu5ova6"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 1,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "element",
+     "id": "nf5ov44s"
+    },
+    "to": {
+     "kind": "exit",
+     "conduitId": "09obz020",
+     "end": "end"
+    },
+    "via": [],
+    "note": "",
+    "id": "qiyx0o6i"
    }
   ],
   "categories": [
@@ -13911,7 +13785,7 @@
   "view": {
    "kind": "room",
    "roomId": "icogq6ir",
-   "wall": 5
+   "wall": 1
   }
  }
 }
