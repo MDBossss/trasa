@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-12T09:43:55.700Z",
+ "savedAt": "2026-12-12T09:50:55.298Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -6102,7 +6102,8 @@
     "host": "qmkp48l8",
     "id": "rc6a7urv",
     "label": "U111",
-    "slotOrder": 1
+    "slotOrder": 1,
+    "socketKind": "euro"
    },
    {
     "roomId": "icogq6ir",
@@ -6115,7 +6116,7 @@
     "id": "o7yk10ob",
     "label": "U113",
     "slotOrder": 2,
-    "socketKind": "schuko"
+    "socketKind": "euro"
    },
    {
     "roomId": "icogq6ir",
@@ -7949,6 +7950,19 @@
     "id": "i4kifw88",
     "label": "T9",
     "ledM": 0.3
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 5,
+    "type": "socket",
+    "xM": 1.94,
+    "zM": 0.7,
+    "note": "",
+    "host": "qmkp48l8",
+    "id": "g9xgvcyn",
+    "label": "U162",
+    "slotOrder": 3,
+    "socketKind": "rj45"
    }
   ],
   "cables": [
@@ -9777,28 +9791,6 @@
     ],
     "note": "",
     "id": "8b4mzblz"
-   },
-   {
-    "roomId": "icogq6ir",
-    "wall": 5,
-    "type": "UTP cat6",
-    "from": {
-     "kind": "element",
-     "id": "gz3o49nx"
-    },
-    "to": {
-     "kind": "exit",
-     "conduitId": "v6711hr5",
-     "end": "end"
-    },
-    "via": [
-     {
-      "xM": 1.72,
-      "zM": 1.25
-     }
-    ],
-    "note": "",
-    "id": "ulsfadm5"
    },
    {
     "roomId": "icogq6ir",
@@ -13793,6 +13785,44 @@
     "via": [],
     "note": "",
     "id": "k5j650v9"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 5,
+    "type": "ostalo",
+    "from": {
+     "kind": "element",
+     "id": "qmkp48l8"
+    },
+    "to": {
+     "kind": "element",
+     "id": "gz3o49nx"
+    },
+    "via": [],
+    "note": "2x fi40",
+    "id": "l5w7bzmq"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 5,
+    "type": "UTP cat6",
+    "from": {
+     "kind": "exit",
+     "conduitId": "v6711hr5",
+     "end": "end"
+    },
+    "to": {
+     "kind": "element",
+     "id": "qmkp48l8"
+    },
+    "via": [
+     {
+      "xM": 1.65,
+      "zM": 1
+     }
+    ],
+    "note": "",
+    "id": "5tat9n7j"
    }
   ],
   "categories": [
