@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-12T10:24:54.581Z",
+ "savedAt": "2026-12-12T10:27:47.215Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -2577,6 +2577,33 @@
     "exitZ": {
      "start": 1.95,
      "end": 2.2
+    }
+   },
+   {
+    "id": "6ge7gc33",
+    "name": "DOLAZ VANI GORE SVJETLA",
+    "color": "#ff0000",
+    "diameter": 20,
+    "points": [
+     {
+      "x": 912.9816900903784,
+      "y": 1104.7960787768986
+     },
+     {
+      "x": 1399.4235320137766,
+      "y": 1183.6029693742173
+     },
+     {
+      "x": 1392.7340821124997,
+      "y": 796.6841243900317
+     }
+    ],
+    "from": "",
+    "to": "",
+    "note": "moze pod isti osigurac ko i dolje svjetla ispred garaze i to",
+    "categoryId": "dolaz",
+    "exitZ": {
+     "end": 1.61
     }
    }
   ],
@@ -13663,6 +13690,23 @@
     "via": [],
     "note": "",
     "id": "qiyx0o6i"
+   },
+   {
+    "roomId": "icogq6ir",
+    "wall": 5,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "6ge7gc33",
+     "end": "end"
+    },
+    "to": {
+     "kind": "element",
+     "id": "4dmc1bb7"
+    },
+    "via": [],
+    "note": "",
+    "id": "sj8ybzbr"
    }
   ],
   "categories": [
@@ -13785,7 +13829,7 @@
   "view": {
    "kind": "room",
    "roomId": "icogq6ir",
-   "wall": 1
+   "wall": 5
   }
  }
 }
