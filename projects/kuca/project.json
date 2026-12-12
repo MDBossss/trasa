@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-12T09:50:55.298Z",
+ "savedAt": "2026-12-12T09:51:15.646Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5983,7 +5983,7 @@
     "type": "modbox",
     "xM": 1.94,
     "zM": 1.04,
-    "note": "",
+    "note": "2x prazna za 2x hdmi",
     "id": "gz3o49nx",
     "label": "D54",
     "modules": 14
@@ -6016,7 +6016,7 @@
     "type": "modbox",
     "xM": 1.94,
     "zM": 0.7,
-    "note": "",
+    "note": "2x prazna za 2x hdmi",
     "id": "qmkp48l8",
     "label": "D56",
     "modules": 7
