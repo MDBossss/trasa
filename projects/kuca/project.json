@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-20T10:52:15.783Z",
+ "savedAt": "2026-12-20T10:53:03.152Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -7945,6 +7945,16 @@
     "id": "nf5ov44s",
     "label": "K40",
     "boxSize": "10 × 12"
+   },
+   {
+    "roomId": "akuvhdws",
+    "wall": 2,
+    "type": "ufh",
+    "xM": 3.08,
+    "zM": 0.94,
+    "note": "",
+    "id": "ojxs818j",
+    "label": "RP1"
    }
   ],
   "cables": [
@@ -13872,7 +13882,9 @@
  },
  "ui": {
   "view": {
-   "kind": "plan"
+   "kind": "room",
+   "roomId": "akuvhdws",
+   "wall": 2
   }
  }
 }
