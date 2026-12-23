@@ -116,6 +116,11 @@ function follow(p: Project, c: Cable, end: CableEnd, hops = 0): { end: CableEnd;
   return { end, via: [], cable: c }
 }
 
+// a boiler without relay may hang on a classic (two-pole) switch instead of being fed straight
+export const boilerSwitch = (e: WallElement, p: Project) => (e.type === 'boiler' && !e.feedRelayId ? p.elements.find((s) => s.type === 'switch' && !s.relayId && s.controls?.includes(e.id)) : undefined)
+// a switched boiler above ~2,2 kW is too much for B10, so its switch drop must be 2,5 mm² on B16
+const boilerAmps = (e: WallElement) => (e.boilerW ?? 2000) / 230
+
 function roleOfElement(e: WallElement): Role {
   switch (e.type) {
     case 'socket': return 'socket'
@@ -144,6 +149,7 @@ export function resolveCable(c: Cable, box: WallElement, p: Project): Omit<BoxCa
   const classify = (e: WallElement, cd?: Conduit) => {
     const target = e.host ? (el(p, e.host) ?? e) : e
     role = roleOfElement(target)
+    if (boilerSwitch(target, p)) role = 'light'
     const room = p.rooms.find((r) => r.id === target.roomId)
     far = { conduit: cd, element: target, room, place: isPlace(target) ? target : undefined }
     const name = `${target.label} ${ELEMENT_META[target.type].label.toLowerCase()}`
@@ -227,7 +233,7 @@ function lampOf(sw: WallElement, p: Project, checks: Check[]): string | null {
     return `O:${r.id}:1`
   }
   const kind = sw.switchKind ?? 'obicni'
-  if (kind === 'obicni') return `SW:${sw.id}`
+  if (kind === 'obicni' || kind === 'dvopolni') return `SW:${sw.id}`
   if (kind === 'serijski') return `SW:${sw.id}:0`
   checks.push({ level: 'warn', text: `${sw.label}: kontrolna lampica uz ${kind} prekidač traži dodatnu žilu od svjetla; aplikacija je zasad crta samo za obični prekidač ili tipkalo na releju.` })
   return null
@@ -236,7 +242,7 @@ function lampOf(sw: WallElement, p: Project, checks: Check[]): string | null {
 // What a switch's conductors carry (cable cores or hosted-button ports): L in, returns out.
 // Terminal marks as printed on TEM Modul mechanisms (SM10 obični, SM40 serijski, SM60 izmjenični, SM70 križni,
 // SM61 tipkalo), in the order switchSignals returns its signals; a cross switch's pairs are 1 2 and L1 L2.
-const SWITCH_PORTS: Record<string, string[]> = { obicni: ['L', '1'], tipkalo: ['L', '1'], serijski: ['L', '1', '2'], izmjenicni: ['L', '1', '2'], krizni: ['1', '2', 'L1', 'L2'] }
+const SWITCH_PORTS: Record<string, string[]> = { obicni: ['L', '1'], tipkalo: ['L', '1'], serijski: ['L', '1', '2'], izmjenicni: ['L', '1', '2'], krizni: ['1', '2', 'L1', 'L2'], dvopolni: ['L', 'L′', 'N′', 'N'] }
 const switchPorts = (e: WallElement) => SWITCH_PORTS[e.switchKind ?? 'obicni'] ?? SWITCH_PORTS.obicni
 // Hops from the places a light hangs on (by its own cable) to every place, over place-to-place cables.
 const hopsCache = new WeakMap<Project, Map<string, Map<string, number>>>()
@@ -274,6 +280,11 @@ function switchSignals(sw: WallElement, p: Project, checks: Check[], usable: num
   // a push button straight on a door chime is the classic bell: it rings while pressed
   const onlyGongs = !!sw.controls?.length && sw.controls.every((id) => el(p, id)?.type === 'gong')
   if (kind === 'tipkalo' && !onlyGongs) checks.push({ level: 'warn', text: `${sw.label} je tipkalo bez releja: radi kao obični prekidač. Postavi relej (R) u dozu i tipkalo na njegov ulaz.` })
+  if (kind === 'dvopolni') {
+    // order matches a 5-core drop: brown L in, black L out, grey N out, blue N in
+    if (usable < 4) checks.push({ level: 'err', text: `Dvopolni ${sw.label} treba 4 žile bez PE (L i N ulaz, L i N izlaz): 5×1,5 ili 5×2,5.` })
+    return [{ terminal: 'L', note: 'L dovod' }, { terminal: `SW:${sw.id}`, note: 'L izlaz' }, { terminal: `SWN:${sw.id}`, note: 'N izlaz' }, { terminal: 'N', note: 'N dovod' }]
+  }
   if (kind === 'obicni' || kind === 'tipkalo') return [{ terminal: 'L', note: 'dovod' }, { terminal: `SW:${sw.id}`, note: 'povratna' }]
   if (kind === 'serijski') {
     if (usable < 3) checks.push({ level: 'err', text: `Serijski prekidač ${sw.label} treba 3 žile bez PE (NYM-O 3×1,5 ili 5×1,5).` })
@@ -364,11 +375,13 @@ function leafWires(bc: Omit<BoxCable, 'wires' | 'side' | 'order'>, box: WallElem
       if (sig.length > spare.length) checks.push({ cableId: bc.cable.id, level: 'err', text: `Kabel do ${light!.label} (${bc.sub}) treba ${sig.length} žile za tipkala na ${ctl.label}, ima ${spare.length} slobodnih: dodaj upravljački 2×0,75 ili UTP.` })
       return cores.map((c) => { if (c === 'brown') return { color: c, terminal: 'L', note: 'napajanje, stalno' }; const i = spare.indexOf(c); return i >= 0 && i < sig.length ? { color: c, terminal: sig[i].terminal, note: `tipkalo, 24 V (${sig[i].note})` } : lnpe(c) })
     }
-    return cores.map((c) => (c === 'brown' ? { color: c, terminal: t.id, note: 'L svjetla' } : lnpe(c)))
+    const two = t.by?.type === 'switch' && t.by.switchKind === 'dvopolni' ? t.by : undefined
+    const what = light?.type === 'boiler' ? 'bojlera' : 'svjetla'
+    return cores.map((c) => (c === 'brown' ? { color: c, terminal: t.id, note: `L ${what}` } : c === 'blue' && two ? { color: c, terminal: `SWN:${two.id}`, note: `N ${what}, s prekidača ${two.label}` } : lnpe(c)))
   }
   const sw = bc.far.element
   if (!sw) return cores.map((c) => park(c, 'nepoznato'))
-  const lamp = lampOf(sw, p, checks)
+  const lamp = sw.switchKind === 'dvopolni' ? null : lampOf(sw, p, checks)
   const usable = cores.filter((c) => c !== 'gnye' && !(lamp && c === 'blue'))
   const sig = [...switchSignals(sw, p, checks, usable.length), ...(lamp ? [{ terminal: lamp, note: 'kontrolna lampica' }] : [])]
   if (lamp && !cores.includes('blue')) checks.push({ cableId: bc.cable.id, level: 'err', text: `${sw.label}: kontrolna lampica treba nulu, a kabel ${bc.sub} nema plavu žilu.` })
@@ -483,9 +496,10 @@ function devicePorts(d: Device, p: Project, checks: Check[]): PortMember[] {
   // a hosted switch has no cable of its own: the frame's cables are checked by crossWires, so no core limit here
   const sig = switchSignals(d.el, p, checks, Infinity)
   if (!sig.length) return out
-  const ports: PortMember[] = sig.map((s, i) => ({ port: switchPorts(d.el)[i] ?? `${i + 1}`, terminal: s.terminal, color: i === 0 && s.terminal === 'L' ? 'brown' : 'black', note: s.note }))
+  const ports: PortMember[] = sig.map((s, i) => ({ port: switchPorts(d.el)[i] ?? `${i + 1}`, terminal: s.terminal, color: i === 0 && s.terminal === 'L' ? 'brown' : s.terminal === 'N' ? 'blue' : 'black', note: s.note }))
   const lamp = lampOf(d.el, p, checks)
-  if (lamp) ports.push({ port: 'X1', terminal: lamp, color: 'black', note: 'kontrolna lampica' }, { port: 'X2', terminal: 'N', color: 'blue', note: 'kontrolna lampica, nula' })
+  const two = d.el.switchKind === 'dvopolni'
+  if (lamp) ports.push({ port: 'X1', terminal: lamp, color: 'black', note: 'kontrolna lampica' }, { port: 'X2', terminal: two ? `SWN:${d.el.id}` : 'N', color: two ? 'grey' : 'blue', note: two ? 'kontrolna lampica, N izlaz' : 'kontrolna lampica, nula' })
   return ports
 }
 
@@ -666,6 +680,7 @@ function elementCircuit(e: WallElement | undefined, p: Project, depth = 0): stri
 function signalCircuit(sig: string, p: Project): string | undefined {
   const [kind, a, b] = sig.split(':')
   if (kind === 'O' || kind === 'I') return elementCircuit(el(p, a), p)
+  if (kind === 'SWN') return elementCircuit(el(p, a), p)
   if (kind === 'SW') return a === 'L' || a === '?' ? loadCircOf(b, p) : elementCircuit(el(p, a), p)
   return undefined
 }
@@ -832,12 +847,13 @@ export function terminalMeta(id: string, p: Project): { label: string; desc: str
   if (kind === 'PUT1' || kind === 'PUT2') { const seg = +(b ?? 0); return { label: `${kind === 'PUT1' ? 'p1' : 'p2'}${"′".repeat(Math.max(0, seg))}`, desc: `putna ${kind.slice(-1)}${seg ? ` · dionica ${seg + 1}` : ''} · ${el(p, a)?.label ?? '?'}` } }
   if (kind === 'O') { const r = el(p, a); const lights = p.elements.filter((e) => e.feedRelayId === a && (e.feedOutput ?? 1) === +b); return { label: lights.map((l) => l.label).join('+') || `O${b}`, desc: `${r?.label ?? 'relej'} izlaz ${b} → ${lights.some((l) => l.type === 'boiler') ? 'bojler' : lights.some((l) => l.type === 'ledpsu') ? 'LED' : 'svjetlo'}` } }
   if (kind === 'I') { const r = el(p, a); const port = r ? inPortOf(relayModelOf(r), +b) : `SW${b}`; return { label: port, desc: `${r?.label ?? 'relej'} ulaz ${port.startsWith('SW') ? b : port} ← tipkalo` } }
+  if (kind === 'SWN') { const s = el(p, a); return { label: 'N′', desc: `N izlaz ${s?.label ?? ''} → ${(s?.controls ?? []).map((x) => el(p, x)?.label).filter(Boolean).join('+') || 'trošilo'}` } }
   if (a === '?') return { label: '?', desc: `${el(p, b)?.label ?? 'svjetlo'} bez prekidača` }
   if (a === 'L') return { label: el(p, b)?.label ?? 'S', desc: 'povratna → svjetlo' }
   const sw = el(p, a)
   const lights = (sw?.controls ?? []).map((x) => el(p, x)?.label).filter(Boolean)
   const lbl = b !== undefined ? (el(p, sw?.controls?.[+b] ?? '')?.label ?? `S${+b + 1}`) : lights.join('+') || 'S'
-  return { label: lbl, desc: `povratna ${sw?.label ?? ''} → svjetlo` }
+  return { label: lbl, desc: `${sw?.switchKind === 'dvopolni' ? 'L izlaz' : 'povratna'} ${sw?.label ?? ''} → ${(sw?.controls ?? []).some((x) => el(p, x)?.type === 'boiler') ? 'bojler' : 'svjetlo'}` }
 }
 
 // fitting order: feed first, then what it feeds
@@ -1076,6 +1092,8 @@ export function minSectionFor(c: Cable, p: Project): number {
     const mine = [...load.core.values()]
     const heavyHere = (s: string | null) => !!s && heavyOutput(s, p) && loadPast(c, s, p)
     if (mine.some(heavyHere) || (mine.includes('L') && load.signals.some(heavyHere))) return 2.5
+    const bigSwitched = (s: string | null) => { const [k, a] = (s ?? '').split(':'); return (k === 'SW' || k === 'SWN') && !!el(p, a)?.controls?.some((x) => { const b = el(p, x); return !!b && b.type === 'boiler' && boilerAmps(b) > 9.5 }) }
+    if (mine.some(bigSwitched) || (mine.includes('L') && load.signals.some(bigSwitched))) return 2.5
   }
   // otherwise a further cable of a bundle carries only returns (lights, switches), never the circuit's L
   if (ms.length > 1 && !isBundleHead(c.id, p)) return 1.5
@@ -1413,10 +1431,16 @@ export function leafJunctionFor(el: WallElement, p: Project): Junction {
     const r = p.elements.find((x) => x.id === el.feedRelayId)
     if (r && relayModelOf(r) !== 'gen4pm') checks.push({ level: 'warn', text: `${el.label}: bojler (~9 A satima) pali ${r.label}. Za trajno opterećenje uzmi Shelly 1PM Gen4 ili sklopnik u ormaru.` })
   }
+  const bsw = el.type === 'boiler' ? boilerSwitch(el, p) : undefined
+  if (bsw) {
+    const a = boilerAmps(el), amps = a.toFixed(1).replace('.', ',')
+    if (bsw.switchKind !== 'dvopolni') checks.push({ level: 'warn', text: `${el.label}: bojler pali ${bsw.label} (${bsw.switchKind ?? 'obični'}). Za bojler uzmi dvopolni prekidač 16 A (TEM SM20): isključi i fazu i nulu.` })
+    else checks.push({ level: 'ok', text: `${el.label}: pali ga dvopolni ${bsw.label}${bsw.lamp ? ' s lampicom' : ''}. ${el.boilerW ?? 2000} W ≈ ${amps} A: ${a <= 9.5 ? 'ako je kabel do prekidača 1,5 mm², krug bojlera stavi na B10 (2,5 mm² smije B16)' : 'kabel do prekidača mora biti 2,5 mm², krug B16'}.` })
+  }
   if (el.type === 'boiler') for (const c of cables) {
     // a water heater (~2 kW, hours at a time) gets its own circuit: 2,5 mm² on B16, straight from the board
     if (sectionOf(thinnest(c.cable, p).type) < 2.5) checks.push({ cableId: c.cable.id, level: 'warn', text: `${el.label}: bojler vuče ~2 kW satima, kabel ${thinnest(c.cable, p).type} je pretanak. Uzmi 3×2,5 na osigurač B16.` })
-    if (c.far.place && !el.feedRelayId) checks.push({ level: 'warn', text: `${el.label}: bojler se napaja preko kutije ${c.far.place.label}. Uobičajeno je vlastiti krug ravno iz ormara (bužir kategorije Dolaz ili kabel do ormara).` })
+    if (c.far.place && !el.feedRelayId && !boilerSwitch(el, p)) checks.push({ level: 'warn', text: `${el.label}: bojler se napaja preko kutije ${c.far.place.label}. Uobičajeno je vlastiti krug ravno iz ormara (bužir kategorije Dolaz ili kabel do ormara).` })
   }
   // a door unit may take power and pulse over two cables (L N PE + a control pair)
   const power = cables.filter((c) => !isControlCable(c.cable.type) && !toStrip(c.cable) && !buttonLead(c.cable, p))

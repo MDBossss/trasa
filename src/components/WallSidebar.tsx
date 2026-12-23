@@ -17,6 +17,7 @@ const SWITCH_KINDS: { id: SwitchKind; label: string; wires: string }[] = [
   { id: 'serijski', label: 'Serijski', wires: 'L + 2 povratne, 2 svjetla' },
   { id: 'izmjenicni', label: 'Izmjenični', wires: 'L/povratna + 2 putne, par prekidača' },
   { id: 'krizni', label: 'Križni', wires: '4 putne, između izmjeničnih' },
+  { id: 'dvopolni', label: 'Dvopolni', wires: 'prekida L i N, za bojler (5 žila)' },
 ]
 const DEPTHS: { id: BoxDepth; label: string }[] = [{ id: 'plitka', label: 'Standardna (≈50 mm)' }, { id: 'duboka', label: 'Duboka (≥65 mm, za relej)' }]
 
@@ -26,7 +27,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
   const selectedId = useStore((s) => s.selectedId)
   const { select, setView, setWallPhoto, updateRoom, updateElement, updateCable, addCable, removeSelected, setWallTool } = useStore.getState()
   const mobile = useMobile()
-  const allLights = project.elements.filter((e) => e.type === 'light' || e.type === 'ledpsu' || e.type === 'gong')
+  const allLights = project.elements.filter((e) => e.type === 'light' || e.type === 'ledpsu' || e.type === 'gong' || (e.type === 'boiler' && !e.feedRelayId))
   const roomLights = allLights.filter((e) => e.roomId === room.id)
   const relays = project.elements.filter((e) => e.type === 'relay')
   const roomName = (id: string) => project.rooms.find((r) => r.id === id)?.name ?? '?'
@@ -203,11 +204,12 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
               <label>
                 Napaja ga
                 <select value={el.feedRelayId ? `${el.feedRelayId}:${el.feedOutput ?? 1}` : ''} onChange={(e) => { const [r, n] = e.target.value.split(':'); updateElement(el.id, { feedRelayId: r || undefined, feedOutput: r ? +n : undefined }) }}>
-                  <option value="">{el.type === 'boiler' ? 'izravno (bez releja)' : 'prekidač (klasično)'}</option>
+                  <option value="">{el.type === 'boiler' ? 'izravno ili prekidač (bez releja)' : 'prekidač (klasično)'}</option>
                   {relayGroups(relays.filter((r) => RELAY_MODELS[relayModelOf(r)].outputs > 0), (r) => <Fragment key={r.id}>{Array.from({ length: RELAY_MODELS[relayModelOf(r)].outputs }, (_, i) => <option key={`${r.id}:${i + 1}`} value={`${r.id}:${i + 1}`}>{r.label} {RELAY_MODELS[relayModelOf(r)].label} · izlaz O{i + 1} · u {hostLabel(r.host)}{r.roomId !== room.id ? ` (${roomName(r.roomId)})` : ''}</option>)}</Fragment>)}
                 </select>
               </label>
-              {!el.feedRelayId && el.type !== 'boiler' && <div className="stat"><span>Pali ga</span><b>{controllers(el.id).map((s) => s.label).join(', ') || '—'}</b><span className="muted">označi na prekidaču</span></div>}
+              {!el.feedRelayId && <div className="stat"><span>Pali ga</span><b>{controllers(el.id).map((s) => s.label).join(', ') || (el.type === 'boiler' ? 'izravno' : '—')}</b><span className="muted">{el.type === 'boiler' ? 'za prekidač: dvopolni, pa ga označi na njemu' : 'označi na prekidaču'}</span></div>}
+              {el.type === 'boiler' && <label>Snaga (W) <input type="number" step={100} min={500} value={el.boilerW ?? 2000} onChange={(e) => updateElement(el.id, { boilerW: Math.max(500, +e.target.value || 2000) })} /></label>}
             </>
           )}
           {el.type === 'appliance' && (
@@ -236,7 +238,7 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
             <p className="muted">Spaja se kao svjetlo. Za obavijest na mobitel u dozu iza gonga stavi relej <b>Shelly 1 Gen4</b> ("Napaja ga"), tipkalo vani na njegov ulaz i u Shellyju uključi <b>Auto OFF ~1 s</b>. Tipkalo bez lampice (lampica na ulazu releja zna sama okinuti). Doza iza gonga duboka Ø60 na ~2 m; gong se montira nakon bojanja.</p>
           )}
           {el.type === 'boiler' && (
-            <p className="muted">Fiksni priključak bez utikača: kabel <b>3×2,5</b> na vlastiti krug (<b>B16</b>, FID 30 mA), ravno iz ormara. Na zidu podžbukna priključna kutija s izvodom kabela; kod bojlera u kupaoni po želji dvopolni prekidač (TEM SM20) da se isključe i faza i nula.</p>
+            <p className="muted">Fiksni priključak bez utikača: kabel <b>3×2,5</b> na vlastiti krug (<b>B16</b>, FID 30 mA), ravno iz ormara. Na zidu podžbukna priključna kutija s izvodom kabela; po želji dvopolni prekidač (TEM SM20) da se isključe i faza i nula: postavi ga, odaberi vrstu Dvopolni i označi bojler pod "Pali svjetla". Do ~2,2 kW smije kabel 5×1,5 do prekidača uz osigurač B10.</p>
           )}
           {el.type === 'ufh' && (() => {
             const ts = thermostatsOf(el, project), wired = ts.filter((t) => !t.wireless)

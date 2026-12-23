@@ -7,6 +7,7 @@ export const TEM_SWITCH: Record<SwitchKind, { code: string | null; name: string 
   tipkalo: { code: 'SM11', name: 'tipkalo jednopolno 16A' },
   izmjenicni: { code: 'SM60', name: 'prekidač izmjenični 16AX' },
   krizni: { code: 'SM70', name: 'prekidač križni 16AX' },
+  dvopolni: { code: 'SM20', name: 'prekidač dvopolni 16AX' },
   serijski: { code: null, name: 'serijski prekidač (nema u MODUL programu: dva SM10)' },
 }
 export const TEM_SOCKET: Record<SocketKind, { code: string; name: string }> = {

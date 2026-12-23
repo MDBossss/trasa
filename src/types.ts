@@ -82,7 +82,7 @@ export const relayBrand = (m: RelayModel): RelayBrand => (m.startsWith('zb') ? '
 export const inPortOf = (m: RelayModel, i: number) => RELAY_MODELS[m].inPorts?.[i - 1] ?? `SW${i}`
 export const outPortOf = (m: RelayModel, n: number) => RELAY_MODELS[m].outPorts?.[n - 1] ?? (RELAY_MODELS[m].outputs === 1 ? 'O' : `O${n}`)
 export const relayModelOf = (e: { relayModel?: string }): RelayModel => (e.relayModel && e.relayModel in RELAY_MODELS ? (e.relayModel as RelayModel) : LEGACY_RELAY[e.relayModel ?? ''] ?? 'zbminir2')
-export type SwitchKind = 'obicni' | 'serijski' | 'izmjenicni' | 'krizni' | 'tipkalo'
+export type SwitchKind = 'obicni' | 'serijski' | 'izmjenicni' | 'krizni' | 'tipkalo' | 'dvopolni'
 export type BoxDepth = 'plitka' | 'duboka'
 export type SocketKind = 'schuko' | 'euro' | 'rj45' | 'tv'
 export const SOCKET_KINDS: Record<SocketKind, { label: string; modules: number }> = { schuko: { label: 'Šuko', modules: 2 }, euro: { label: 'Euro', modules: 1 }, rj45: { label: 'RJ45 internet', modules: 1 }, tv: { label: 'TV antena (koaks)', modules: 1 } }
@@ -194,6 +194,8 @@ export interface WallElement {
   relayInput?: number
   appliance?: ApplianceKind
   rackU?: number
+  // boiler: rated power in W (default 2000); decides whether a 1,5 mm² switch drop may carry it
+  boilerW?: number
   // switch / push button with a control lamp (LED insert, e.g. TEM IA20): lit while its load is on
   lamp?: boolean
   // a two-way switch picked by hand to return the phase to the light (otherwise the end nearest the light)
