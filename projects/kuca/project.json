@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-23T13:55:46.123Z",
+ "savedAt": "2026-12-23T14:05:33.119Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5348,7 +5348,10 @@
     "label": "P16",
     "slotOrder": 1,
     "relayInput": 1,
-    "lamp": true
+    "lamp": true,
+    "controls": [
+     "cedgyh07"
+    ]
    },
    {
     "roomId": "z6exkgda",
@@ -13868,9 +13871,8 @@
  },
  "ui": {
   "view": {
-   "kind": "room",
-   "roomId": "j02a68g1",
-   "wall": 1
+   "kind": "junctions",
+   "elementId": "rbnyjj0n"
   }
  }
 }
