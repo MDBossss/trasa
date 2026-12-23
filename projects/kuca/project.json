@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-23T13:44:45.043Z",
+ "savedAt": "2026-12-23T13:55:46.123Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -5343,7 +5343,7 @@
     "zM": 1.67,
     "note": "",
     "host": "uagf2fvr",
-    "switchKind": "tipkalo",
+    "switchKind": "obicni",
     "id": "g2lplaf1",
     "label": "P16",
     "slotOrder": 1,
@@ -13868,8 +13868,9 @@
  },
  "ui": {
   "view": {
-   "kind": "junctions",
-   "elementId": "rbnyjj0n"
+   "kind": "room",
+   "roomId": "j02a68g1",
+   "wall": 1
   }
  }
 }
