@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-28T12:21:47.122Z",
+ "savedAt": "2026-12-28T12:23:47.130Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -13784,7 +13784,8 @@
     },
     "via": [],
     "note": "",
-    "id": "zjufq28g"
+    "id": "zjufq28g",
+    "circuit": "306rhxau"
    },
    {
     "roomId": "ccucgr9f",
