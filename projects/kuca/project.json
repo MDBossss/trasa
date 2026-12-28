@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-23T14:05:33.119Z",
+ "savedAt": "2026-12-28T12:10:53.691Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -976,7 +976,7 @@
     "note": "",
     "categoryId": "dolaz",
     "exitZ": {
-     "start": 1.93
+     "start": 1.44
     }
    },
    {
@@ -1668,33 +1668,6 @@
     }
    },
    {
-    "id": "758xitcd",
-    "name": "DOLAZ KLIMA 1",
-    "color": "#ff0000",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1280.7004071076885,
-      "y": 470.0570010947108
-     },
-     {
-      "x": 1395.8938908911964,
-      "y": 1180.9887174957378
-     },
-     {
-      "x": 911.8502478841713,
-      "y": 1082.1672346527564
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "dolaz",
-    "exitZ": {
-     "start": 2.54
-    }
-   },
-   {
     "id": "d2ptr57t",
     "name": "SVJETLO DESNO (SP RAZVOD VAN)",
     "color": "#06b6b4",
@@ -1826,93 +1799,6 @@
     "categoryId": "internet",
     "exitZ": {
      "end": 1.72
-    }
-   },
-   {
-    "id": "6bjxlmbb",
-    "name": "DOLAZ DIZALICA UNUTRA",
-    "color": "#ff0000",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1303.3730168637214,
-      "y": 520.9391566383116
-     },
-     {
-      "x": 1389.318858903571,
-      "y": 1188.5228020362247
-     },
-     {
-      "x": 906.1930368531357,
-      "y": 1034.646661992058
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "dolaz",
-    "exitZ": {
-     "start": 1.98
-    }
-   },
-   {
-    "id": "bo5nqtcz",
-    "name": "DOLAZ DIZALICA VAN",
-    "color": "#ff0000",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1298.8034824070023,
-      "y": 470.0570010947108
-     },
-     {
-      "x": 1298.8034824070023,
-      "y": 523.234784786445
-     },
-     {
-      "x": 1374.6101102228786,
-      "y": 523.234784786445
-     },
-     {
-      "x": 1383.717717476778,
-      "y": 825.9605366527854
-     },
-     {
-      "x": 1383.717717476778,
-      "y": 1198.2050224949242
-     },
-     {
-      "x": 908.5119908697925,
-      "y": 1101.4017521582773
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "dolaz",
-    "exitZ": {}
-   },
-   {
-    "id": "z6ravq23",
-    "name": "SPOJ DIZALICA VAN",
-    "color": "#06b6b4",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 1314.6969821868936,
-      "y": 521.8873220753128
-     },
-     {
-      "x": 1233.17983444699,
-      "y": 466.66267447608953
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "- FI 110, za vodu\n- komunikacijski kabel buzir\n- senzor tempereature\n",
-    "categoryId": "todo",
-    "exitZ": {
-     "start": 0.65
     }
    },
    {
@@ -2218,7 +2104,7 @@
    {
     "id": "6zd5taq3",
     "name": "DOLAZ PUTNA VRATA",
-    "color": "#06b6b4",
+    "color": "#ff0000",
     "diameter": 20,
     "points": [
      {
@@ -2237,7 +2123,7 @@
     "from": "",
     "to": "",
     "note": "",
-    "categoryId": "todo",
+    "categoryId": "dolaz",
     "feed": true,
     "exitZ": {
      "end": 1.89
@@ -2460,25 +2346,25 @@
    {
     "id": "rwtc5pbe",
     "name": "DOLAZ JACUZZI",
-    "color": "#ff0000",
+    "color": "#06b6b4",
     "diameter": 20,
     "points": [
      {
-      "x": 1450.4167380387548,
+      "x": 1478.7027931939326,
       "y": 752.9175526464879
      },
      {
-      "x": 1017.0293990156041,
-      "y": 388.22048553023563
+      "x": 1355.3143812131946,
+      "y": 383.29652887297414
      }
     ],
     "from": "",
     "to": "",
     "note": "",
-    "categoryId": "dolaz",
+    "categoryId": "todo",
     "exitZ": {
-     "start": 0.36,
-     "end": 2.38
+     "start": 0.41,
+     "end": 2.45
     }
    },
    {
@@ -2607,49 +2493,27 @@
     }
    },
    {
-    "id": "ufk61lzx",
-    "name": "DOLAZ KLIMA 2",
-    "color": "#ff0000",
+    "id": "d2xpyowq",
+    "name": "D ZA SVJ KOTLOVICA",
+    "color": "#fabed4",
     "diameter": 20,
     "points": [
      {
-      "x": 908.4559212655499,
-      "y": 1118.3733852513838
+      "x": 1391.5407958467824,
+      "y": 686.2055569052992
      },
      {
-      "x": 1403.694596749231,
-      "y": 1205.306515850308
-     },
-     {
-      "x": 1263.728774014582,
-      "y": 469.8237123966851
+      "x": 1426.6564517084057,
+      "y": 675.9794826244045
      }
     ],
     "from": "",
     "to": "",
     "note": "",
-    "categoryId": "dolaz",
-    "exitZ": {}
-   },
-   {
-    "id": "f7trng74",
-    "name": "DIZALICA UNUTRA DOLAZ",
-    "color": "#ff0000",
-    "diameter": 20,
-    "points": [
-     {
-      "x": 917.5074589152068,
-      "y": 1134.2135761382833
-     },
-     {
-      "x": 1287.5700637363325,
-      "y": 588.2403323412053
-     }
-    ],
-    "from": "",
-    "to": "",
-    "note": "",
-    "categoryId": "dolaz"
+    "exitZ": {
+     "start": 1.4,
+     "end": 1.5
+    }
    }
   ],
   "rooms": [
@@ -7760,7 +7624,10 @@
     "host": "fgk38re5",
     "id": "e2t6w86c",
     "label": "P51",
-    "slotOrder": 0
+    "slotOrder": 0,
+    "controls": [
+     "m8h31kz3"
+    ]
    },
    {
     "roomId": "ccucgr9f",
@@ -7768,11 +7635,14 @@
     "type": "switch",
     "xM": 0.94,
     "zM": 1.28,
-    "note": "zid gore",
+    "note": "JAZUCCI SVJETLa",
     "host": "fgk38re5",
     "id": "dygix35i",
     "label": "P52",
-    "slotOrder": 1
+    "slotOrder": 1,
+    "controls": [
+     "zpzox34q"
+    ]
    },
    {
     "roomId": "ccucgr9f",
@@ -7780,11 +7650,14 @@
     "type": "switch",
     "xM": 0.94,
     "zM": 1.28,
-    "note": "jazucci svjetla",
+    "note": "zid gore sve",
     "host": "fgk38re5",
     "id": "bfuqtc9z",
     "label": "P53",
-    "slotOrder": 2
+    "slotOrder": 2,
+    "controls": [
+     "3zrzjioz"
+    ]
    },
    {
     "roomId": "m75rymff",
@@ -7802,7 +7675,7 @@
     "type": "light",
     "xM": 6.57,
     "zM": 2.03,
-    "note": "",
+    "note": "zid",
     "id": "zpzox34q",
     "label": "S36"
    },
@@ -7812,7 +7685,7 @@
     "type": "light",
     "xM": 4.54,
     "zM": 2.03,
-    "note": "",
+    "note": "jacuzzi svjetlo",
     "id": "3zrzjioz",
     "label": "S37"
    },
@@ -7820,8 +7693,8 @@
     "roomId": "m75rymff",
     "wall": 3,
     "type": "socket",
-    "xM": 4.54,
-    "zM": 2.31,
+    "xM": 5.41,
+    "zM": 2.41,
     "note": "",
     "id": "hr65cos3",
     "label": "U160"
@@ -7944,6 +7817,26 @@
     "note": "",
     "id": "ojxs818j",
     "label": "RP1"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 2,
+    "type": "box",
+    "xM": 1.4500000000000006,
+    "zM": 0.67,
+    "note": "",
+    "id": "drsax8xb",
+    "label": "K41"
+   },
+   {
+    "roomId": "m75rymff",
+    "wall": 3,
+    "type": "socket",
+    "xM": 6.02,
+    "zM": 2.41,
+    "note": "",
+    "id": "jah2liro",
+    "label": "U163"
    }
   ],
   "cables": [
@@ -9511,9 +9404,9 @@
      "id": "gktbkynx"
     },
     "to": {
-     "kind": "exit",
-     "conduitId": "758xitcd",
-     "end": "start"
+     "kind": "free",
+     "xM": 0,
+     "zM": 2.6
     },
     "via": [],
     "note": "",
@@ -13071,24 +12964,6 @@
     "id": "gt4akbw3"
    },
    {
-    "roomId": "ccucgr9f",
-    "wall": 2,
-    "type": "NYM-J 3x2.5",
-    "from": {
-     "kind": "exit",
-     "conduitId": "306rhxau",
-     "end": "start"
-    },
-    "to": {
-     "kind": "exit",
-     "conduitId": "rwtc5pbe",
-     "end": "start"
-    },
-    "via": [],
-    "note": "",
-    "id": "9sk7vc9w"
-   },
-   {
     "roomId": "m75rymff",
     "wall": 3,
     "type": "NYM-J 3x2.5",
@@ -13751,6 +13626,175 @@
     "via": [],
     "note": "",
     "id": "fbtw0orj"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 2,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "306rhxau",
+     "end": "start"
+    },
+    "to": {
+     "kind": "element",
+     "id": "drsax8xb"
+    },
+    "via": [],
+    "note": "",
+    "id": "hk5hj94k"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 2,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "drsax8xb"
+    },
+    "to": {
+     "kind": "exit",
+     "conduitId": "rwtc5pbe",
+     "end": "start"
+    },
+    "via": [],
+    "note": "",
+    "id": "r9k0jhi5"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 3,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "element",
+     "id": "fgk38re5"
+    },
+    "to": {
+     "kind": "exit",
+     "conduitId": "4gjb90a0",
+     "end": "start"
+    },
+    "via": [],
+    "note": "",
+    "id": "u56c03t4"
+   },
+   {
+    "roomId": "fqmzanpn",
+    "wall": 1,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "8rthdxcn"
+    },
+    "to": {
+     "kind": "exit",
+     "conduitId": "d2xpyowq",
+     "end": "start"
+    },
+    "via": [],
+    "note": "",
+    "id": "fqqhjh54"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 3,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "d2xpyowq",
+     "end": "end"
+    },
+    "to": {
+     "kind": "element",
+     "id": "fgk38re5"
+    },
+    "via": [],
+    "note": "",
+    "id": "87eloqmj"
+   },
+   {
+    "roomId": "m75rymff",
+    "wall": 3,
+    "type": "NYM-J 3x2.5",
+    "from": {
+     "kind": "element",
+     "id": "ukyqc01j"
+    },
+    "to": {
+     "kind": "element",
+     "id": "jah2liro"
+    },
+    "via": [],
+    "note": "",
+    "id": "ij4pjmh7"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 3,
+    "type": "NYM-J 5x1.5",
+    "from": {
+     "kind": "element",
+     "id": "fgk38re5"
+    },
+    "to": {
+     "kind": "corner",
+     "corner": 3,
+     "zM": 1.28
+    },
+    "via": [],
+    "note": "",
+    "id": "zjufq28g"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 2,
+    "type": "NYM-J 5x1.5",
+    "from": {
+     "kind": "corner",
+     "corner": 3,
+     "zM": 1.28
+    },
+    "to": {
+     "kind": "element",
+     "id": "drsax8xb"
+    },
+    "via": [],
+    "note": "",
+    "id": "2nbv42h4"
+   },
+   {
+    "roomId": "ccucgr9f",
+    "wall": 2,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "element",
+     "id": "drsax8xb"
+    },
+    "to": {
+     "kind": "exit",
+     "conduitId": "rwtc5pbe",
+     "end": "start"
+    },
+    "via": [],
+    "note": "",
+    "id": "a9tcvhhk"
+   },
+   {
+    "roomId": "m75rymff",
+    "wall": 3,
+    "type": "NYM-J 3x1.5",
+    "from": {
+     "kind": "exit",
+     "conduitId": "rwtc5pbe",
+     "end": "end"
+    },
+    "to": {
+     "kind": "element",
+     "id": "ukyqc01j"
+    },
+    "via": [],
+    "note": "",
+    "id": "ccskjc0e"
    }
   ],
   "categories": [
@@ -13871,8 +13915,7 @@
  },
  "ui": {
   "view": {
-   "kind": "junctions",
-   "elementId": "rbnyjj0n"
+   "kind": "plan"
   }
  }
 }
