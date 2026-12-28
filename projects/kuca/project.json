@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-28T12:10:53.691Z",
+ "savedAt": "2026-12-28T12:11:34.812Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -2514,6 +2514,26 @@
      "start": 1.4,
      "end": 1.5
     }
+   },
+   {
+    "id": "sdzy8agi",
+    "name": "TAVAN",
+    "color": "#ff0000",
+    "diameter": 20,
+    "points": [
+     {
+      "x": 911.8502478841713,
+      "y": 1086.6930034775849
+     },
+     {
+      "x": 1168.7535441931655,
+      "y": 1120.6374806951555
+     }
+    ],
+    "from": "",
+    "to": "",
+    "note": "",
+    "categoryId": "dolaz"
    }
   ],
   "rooms": [
