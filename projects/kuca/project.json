@@ -1,7 +1,7 @@
 {
  "app": "trasa",
  "version": 1,
- "savedAt": "2026-12-28T12:19:51.804Z",
+ "savedAt": "2026-12-28T12:21:47.122Z",
  "project": {
   "version": 1,
   "name": "Kuća",
@@ -2339,7 +2339,7 @@
     "note": "",
     "categoryId": "rasvjeta",
     "exitZ": {
-     "start": 1.42,
+     "start": 1.45,
      "end": 1.29
     }
    },
@@ -13716,7 +13716,8 @@
     },
     "via": [],
     "note": "",
-    "id": "u56c03t4"
+    "id": "u56c03t4",
+    "circuit": "qlavsdzl"
    },
    {
     "roomId": "fqmzanpn",
@@ -13800,7 +13801,8 @@
     },
     "via": [],
     "note": "",
-    "id": "2nbv42h4"
+    "id": "2nbv42h4",
+    "circuit": "qlavsdzl"
    },
    {
     "roomId": "ccucgr9f",
@@ -13955,7 +13957,8 @@
  },
  "ui": {
   "view": {
-   "kind": "plan"
+   "kind": "junctions",
+   "elementId": "fgk38re5"
   }
  }
 }
