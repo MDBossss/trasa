@@ -761,6 +761,49 @@ await page.screenshot({ path: `${SHOTS}/trasa-wall.png` })
     return { before, after: hit(E.junctionFor(Q.elements[0], Q)) } })
   assert.deepEqual(ded, { before: { box: true, boiler: true }, after: false }, 'a heater circuit feeding a socket is flagged; alone it is not')
 
+  // the board: feeds meet at one point; outdoor load → FID VANI, boiler → B10, 6 mm² → C32 without FID, and a
+  // TODO feed piece drawn on from a feed's far end belongs to that circuit
+  const brd = await page.evaluate(() => { const B = window.__trasaBoard
+    const rooms = [{ id: 'rk', name: 'Kuhinja', points: [{ x: 0, y: 0 }, { x: 400, y: 0 }, { x: 400, y: 400 }, { x: 0, y: 400 }], walls: {} }, { id: 'rt', name: 'Terasa', points: [{ x: 400, y: 0 }, { x: 800, y: 0 }, { x: 800, y: 400 }, { x: 400, y: 400 }], walls: {} }]
+    const e = (o) => ({ wall: 0, note: '', ...o }), el = (id) => ({ kind: 'element', id })
+    const cab = (id, room, f, t, type = 'NYM-J 3x2.5') => ({ id, roomId: room, wall: 0, type, from: f, to: t, via: [], note: '' })
+    const cd = (id, name, x, cat = 'dolaz', extra = {}) => ({ id, name, points: [{ x: 50, y: 50 }, { x, y: 300 }], categoryId: cat, color: '#000', diameter: 20, from: '', to: '', note: '', ...extra })
+    const P = { ...window.__trasa.getState().project, board: undefined, pxPerMeter: 100, rooms,
+      conduits: [cd('a', 'DOLAZ KUHINJA', 100), cd('b', 'DOLAZ TERASA', 300), { ...cd('t', 'nastavak', 0, 'todo', { feed: true }), points: [{ x: 300, y: 310 }, { x: 600, y: 310 }] }, cd('c', 'BOJLER', 150), cd('d', 'DOLAZ 3X6 KOTLOVNICA', 200)],
+      elements: [e({ id: 'k1', roomId: 'rk', label: 'K1', type: 'box', xM: 1, zM: 2.3 }), e({ id: 'u1', roomId: 'rk', label: 'U1', type: 'socket', xM: 1, zM: 0.3 }),
+        e({ id: 'k2', roomId: 'rt', label: 'K2', type: 'box', xM: 1, zM: 2.3 }), e({ id: 'u2', roomId: 'rt', label: 'U2', type: 'socket', xM: 1, zM: 0.3 }),
+        e({ id: 'bo', roomId: 'rk', label: 'BO1', type: 'boiler', xM: 3, zM: 1.8 })],
+      cables: [cab('c1', 'rk', { kind: 'exit', conduitId: 'a', end: 'end' }, el('k1')), cab('c2', 'rk', el('k1'), el('u1')),
+        cab('c3', 'rt', { kind: 'exit', conduitId: 't', end: 'end' }, el('k2')), cab('c4', 'rt', el('k2'), el('u2')),
+        cab('c5', 'rk', { kind: 'exit', conduitId: 'c', end: 'end' }, el('bo'))] }
+    const plan = B.boardFor(P), by = (n) => plan.circuits.find((c) => c.name === n)
+    const row1 = plan.rows[0].slots.map((s) => s.kind === 'mcb' ? s.c.num : s.kind === 'block' ? s.pole : s.kind === 'rcd' ? s.rcd : s.kind)
+    return { kuh: [by('DOLAZ KUHINJA').breaker, by('DOLAZ KUHINJA').rcd], ter: [by('DOLAZ TERASA').breaker, by('DOLAZ TERASA').rcd], boj: [by('BOJLER').breaker, by('BOJLER').rcd], k: [by('DOLAZ 3X6 KOTLOVNICA').breaker, by('DOLAZ 3X6 KOTLOVNICA').rcd, by('DOLAZ 3X6 KOTLOVNICA').num], n: plan.circuits.length, row1: row1.slice(0, 7) } })
+  assert.deepEqual(brd, { kuh: ['B16', 'unutra'], ter: ['B16', 'vani'], boj: ['B10', 'unutra'], k: ['C32', 'none', 'K'], n: 4, row1: ['L', 'N', 'K', 'vani', '#1', 'spare', 'spare'] }, 'board rules')
+
+  // the board view in its own page: 3D draws, a breaker change is stored as an override, "vrati" drops it
+  {
+    const bp = await browser.newPage({ viewport: { width: 1400, height: 900 } })
+    const errs = []; bp.on('pageerror', (e) => errs.push(String(e)))
+    await bp.goto(APP_URL)
+    await bp.waitForFunction(() => window.__trasa && window.__trasaBoard)
+    await bp.evaluate(() => { const s = window.__trasa.getState()
+      s.replaceProject({ ...s.project, pxPerMeter: 100, rooms: [{ id: 'r', name: 'Kuhinja', points: [{ x: 0, y: 0 }, { x: 400, y: 0 }, { x: 400, y: 400 }, { x: 0, y: 400 }], walls: {} }],
+        conduits: [{ id: 'a', name: 'DOLAZ KUHINJA', points: [{ x: 50, y: 50 }, { x: 100, y: 300 }], categoryId: 'dolaz', color: '#000', diameter: 20, from: '', to: '', note: '' }],
+        elements: [{ id: 'k', roomId: 'r', wall: 0, note: '', label: 'K1', type: 'box', xM: 1, zM: 2.3 }, { id: 'u', roomId: 'r', wall: 0, note: '', label: 'U1', type: 'socket', xM: 1, zM: 0.3 }],
+        cables: [{ id: 'c1', roomId: 'r', wall: 0, type: 'NYM-J 3x2.5', from: { kind: 'exit', conduitId: 'a', end: 'end' }, to: { kind: 'element', id: 'k' }, via: [], note: '' }, { id: 'c2', roomId: 'r', wall: 0, type: 'NYM-J 3x2.5', from: { kind: 'element', id: 'k' }, to: { kind: 'element', id: 'u' }, via: [], note: '' }] }) })
+    await bp.getByRole('button', { name: 'Ormar', exact: true }).click()
+    await bp.locator('[data-testid=board3d] canvas').waitFor()
+    await bp.getByLabel('Osigurač #1').selectOption('B10')
+    assert.deepEqual(await bp.evaluate(() => window.__trasa.getState().project.board?.circuits), { a: { breaker: 'B10' } }, 'override stored')
+    await bp.getByRole('button', { name: 'Jednopolna shema' }).click()
+    await bp.locator('svg.schematic').getByText('B10').waitFor()
+    await bp.getByRole('button', { name: 'Vrati sve krugove na pravila' }).click()
+    assert.equal(await bp.evaluate(() => window.__trasa.getState().project.board?.circuits), undefined)
+    assert.deepEqual(errs, [])
+    await bp.close()
+  }
+
   // a gong on a Shelly 1 Gen4 in its box, the outdoor push button on the relay input over 3×1,5: wired like a light
   const gong = await page.evaluate(() => { const E = window.__trasaEngine
     const room = { id: 'rg', name: 'R', points: [{ x: 0, y: 0 }, { x: 600, y: 0 }, { x: 600, y: 400 }, { x: 0, y: 400 }], walls: {} }

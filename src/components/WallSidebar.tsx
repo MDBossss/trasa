@@ -3,6 +3,7 @@ import { useStore } from '../store'
 import { fileToDataUrl } from '../images'
 import { cableLengthM, endLabel, type WallInfo } from '../walls'
 import { socket15Of, rulesOf, cableStockOf, cableShort, frameSlots, frameName, CABLE_ROLES, CABLE_TYPES, ELEMENT_META, RELAY_MODELS, inPortOf, outPortOf, SOCKET_KINDS, isPlace, modulesOf, WIRE_LABEL, APPLIANCES, RACK_HEIGHTS, type ApplianceKind, type BoxDepth, type CableRole, type Project, type RelayModel, type Room, type SocketKind, type SwitchKind, type WallElement, relayModelOf, hostedFront } from '../types'
+import { isOutdoorRoom } from '../board'
 import { BOX_CATALOG, manifoldsOf, thermostatsOf, ledWatts, psuWatts, stripsOf, suppliesOf, cableIssues, cableNeeds, chainCables, circuitsOf, resolveCable, roleLabel, terminalMeta } from '../junction'
 import { Icon } from './Icons'
 import { wireSwatch } from './JunctionCanvas'
@@ -90,6 +91,10 @@ export function WallSidebar({ room, walls, wall, part }: { room: Room; walls: Wa
         <label className="inline" title="Spavaće sobe: utičnice za punjače i lampe smiju biti na 3×1,5. Ostale sobe traže 2,5 mm² (Postavke projekta).">
           <input type="checkbox" checked={socket15Of(room)} onChange={(e) => updateRoom(room.id, { socket15: e.target.checked })} />
           Utičnice smiju na 3×1,5 (spavaća soba)
+        </label>
+        <label className="inline" title="Vanjski prostor: krugovi koji tu nešto napajaju idu na FID VANI u ormaru.">
+          <input type="checkbox" checked={isOutdoorRoom(room)} onChange={(e) => updateRoom(room.id, { outdoor: e.target.checked })} />
+          Vanjski prostor (FID VANI)
         </label>
         <ul className="list">
           {walls.map((w) => (

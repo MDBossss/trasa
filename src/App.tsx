@@ -7,6 +7,7 @@ import { PlanCanvas } from './components/PlanCanvas'
 import { RoomView } from './components/RoomView'
 import { JunctionsView } from './components/JunctionsView'
 import { MaterialView } from './components/MaterialView'
+import { BoardView } from './components/BoardView'
 import { PrintView } from './components/PrintView'
 import { PrintBoxView } from './components/PrintBoxView'
 import { fileToDataUrl } from './images'
@@ -78,6 +79,8 @@ export default function App() {
           <JunctionsView elementId={view.elementId} />
         ) : view.kind === 'bom' ? (
           <MaterialView />
+        ) : view.kind === 'board' ? (
+          <BoardView />
         ) : view.kind === 'print' ? (
           <PrintView roomId={view.roomId} />
         ) : (

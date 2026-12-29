@@ -321,6 +321,8 @@ export interface Room {
   walls: Record<number, Wall>
   // sockets here may stay on 1,5 mm² (bedrooms: chargers and lamps); unset = guessed from the name
   socket15?: boolean
+  // outside the house: its circuits go on the outdoor RCD; unset = guessed from the name
+  outdoor?: boolean
 }
 export const socket15Of = (r: Room) => r.socket15 ?? /spava|^soba\b/i.test(r.name)
 
@@ -378,12 +380,16 @@ export interface Project {
   elements: WallElement[]
   cables: Cable[]
   categories: Category[]
+  // distribution board: only what the user changed, the rest comes from the rules in board.ts
+  board?: Board
 }
+export interface BoardCircuit { breaker?: string; rcd?: 'vani' | 'unutra' | 'none'; order?: number; off?: boolean; label?: string; cable?: string }
+export interface Board { rows?: number; modules?: number; feedCable?: string; mainSwitch?: boolean; spd?: boolean; circuits?: Record<string, BoardCircuit> }
 
 export type Tool = 'select' | 'pan' | 'calibrate' | 'room' | 'conduit' | 'align' | 'origin'
 export type WallTool = 'select' | 'pan' | 'element' | 'cable'
 
-export type View = { kind: 'plan' } | { kind: 'room'; roomId: string; wall: number | null } | { kind: 'junctions'; elementId: string | null } | { kind: 'bom' } | { kind: 'print'; roomId: string | null } | { kind: 'printbox'; elementId: string }
+export type View = { kind: 'plan' } | { kind: 'room'; roomId: string; wall: number | null } | { kind: 'junctions'; elementId: string | null } | { kind: 'bom' } | { kind: 'print'; roomId: string | null } | { kind: 'printbox'; elementId: string } | { kind: 'board' }
 
 export const PALETTE = [
   '#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4', '#42d4f4',

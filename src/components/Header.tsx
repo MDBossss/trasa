@@ -92,8 +92,9 @@ export function Header() {
         <button className={view.kind === 'room' ? 'on' : ''} aria-pressed={view.kind === 'room'} disabled={!project.rooms.length} title={project.rooms.length ? 'Zidovi sobe' : 'Nacrtaj sobu na tlocrtu'} onClick={() => useStore.getState().openRooms()}>Sobe</button>
         <button className={view.kind === 'junctions' || view.kind === 'printbox' ? 'on' : ''} aria-pressed={view.kind === 'junctions' || view.kind === 'printbox'} onClick={() => setView({ kind: 'junctions', elementId: null })}>Spojevi</button>
         <button className={view.kind === 'bom' || view.kind === 'print' ? 'on' : ''} aria-pressed={view.kind === 'bom' || view.kind === 'print'} onClick={() => setView({ kind: 'bom' })}>Materijal</button>
+        <button className={view.kind === 'board' ? 'on' : ''} aria-pressed={view.kind === 'board'} onClick={() => setView({ kind: 'board' })}>Ormar</button>
       </nav>
-      {view.kind !== 'plan' && project.rooms.length > 0 && (
+      {view.kind !== 'plan' && view.kind !== 'board' && project.rooms.length > 0 && (
         <select className="room-pick" aria-label="Soba" value={roomId ?? ''} onChange={(e) => {
           const id = e.target.value || null
           setRoom(id)

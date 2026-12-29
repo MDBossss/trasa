@@ -11,6 +11,7 @@ export function TabBar() {
     { id: 'room', label: 'Sobe', icon: Icon.room, on: view.kind === 'room', disabled: !rooms.length, go: () => useStore.getState().openRooms() },
     { id: 'junctions', label: 'Spojevi', icon: Icon.box, on: view.kind === 'junctions' || view.kind === 'printbox', go: () => setView({ kind: 'junctions', elementId: null }) },
     { id: 'bom', label: 'Materijal', icon: Icon.print, on: view.kind === 'bom' || view.kind === 'print', go: () => setView({ kind: 'bom' }) },
+    { id: 'board', label: 'Ormar', icon: Icon.panel, on: view.kind === 'board', go: () => setView({ kind: 'board' }) },
   ]
   return (
     <nav className="tabbar" aria-label="Pogled">
