@@ -446,11 +446,11 @@ function devicePorts(d: Device, p: Project, checks: Check[]): PortMember[] {
   }
   if (d.kind === 'relay') {
     const m = RELAY_MODELS[relayModelOf(d.el)]
-    out.push({ port: 'L', terminal: 'L', color: 'brown' })
+    out.push({ port: m.lPort ?? 'L', terminal: 'L', color: 'brown' })
     if (m.needsN) out.push({ port: 'N', terminal: 'N', color: 'blue' })
     if (m.dc) return out
     if (m.swLow) {
-      // Sonoff: the button is a low-voltage pair on S1/S2, the light's phase leaves on Lout (Nout stays unused here)
+      // Sonoff: the button is a low-voltage pair on S1/S2, the light's phase leaves on Lout (the second N stays unused here)
       out.push({ port: 'S1', terminal: `SI:${d.el.id}:1:1`, color: 'black', note: 'tipkalo, niski napon' })
       out.push({ port: 'S2', terminal: `SI:${d.el.id}:1:2`, color: 'grey', note: 'tipkalo, niski napon' })
       out.push({ port: 'Lout', terminal: `O:${d.el.id}:1`, color: 'black', note: 'izlaz 1' })

@@ -63,8 +63,8 @@ export type RelayModel = 'gen4' | 'gen4pm' | 'zbminir2' | 'rgbw' | 'aqarat2' | '
 // swLow: the button input is a low-voltage pair (S1/S2) instead of L-referenced SW
 // inPorts/outPorts name the terminals when they are not SW1…/O…; com: the dry outputs share this common
 // inCom: a DC controller's own button return (the button sits between it and the input), else the button takes +24 from DC+
-export const RELAY_MODELS: Record<RelayModel, { label: string; inputs: number; outputs: number; needsN: boolean; dim: boolean; dc: boolean; dry: boolean; swLow: boolean; ports: string[]; wMm: number; hMm: number; inPorts?: string[]; outPorts?: string[]; com?: string; inCom?: string }> = {
-  zbminir2: { label: 'Sonoff ZBMINIR2 (Zigbee)', inputs: 1, outputs: 1, needsN: true, dim: false, dc: false, dry: false, swLow: true, ports: ['L', 'N', 'Lout', 'Nout', 'S1', 'S2'], wMm: 40, hMm: 33 },
+export const RELAY_MODELS: Record<RelayModel, { label: string; inputs: number; outputs: number; needsN: boolean; dim: boolean; dc: boolean; dry: boolean; swLow: boolean; ports: string[]; lPort?: string; wMm: number; hMm: number; inPorts?: string[]; outPorts?: string[]; com?: string; inCom?: string }> = {
+  zbminir2: { label: 'Sonoff ZBMINIR2 (Zigbee)', inputs: 1, outputs: 1, needsN: true, dim: false, dc: false, dry: false, swLow: true, ports: ['N', 'N', 'Lout', 'Lin', 'S1', 'S2'], lPort: 'Lin', wMm: 40, hMm: 33 },
   // switched output (phase on O) with power metering; for heavier loads such as a water heater
   gen4pm: { label: 'Shelly 1PM Gen4 (Zigbee, mjerenje, 16 A)', inputs: 1, outputs: 1, needsN: true, dim: false, dc: false, dry: false, swLow: false, ports: ['L', 'N', 'SW1', 'O'], wMm: 37, hMm: 42 },
   gen4: { label: 'Shelly 1 Gen4 (Zigbee, suhi kontakt)', inputs: 1, outputs: 1, needsN: true, dim: false, dc: false, dry: true, swLow: false, ports: ['L', 'N', 'SW1', 'I', 'O'], wMm: 37, hMm: 42 },
